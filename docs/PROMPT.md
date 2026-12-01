@@ -1,130 +1,125 @@
-# Step 0 — Repo Scaffold, Locked Brand System & Typed Data Catalog (`ablepaine.com`)
+# Step 1 — 3-Lane Studio Home Redesign, Segmented Kit Form & Core Trust Pages (`/manifesto`, `/support`, `/terms`)
 
 ## Objective
-Evolve the existing `ablepaine.com` repository **in place** from hand-authored static HTML into a clean **Astro (static output)** project deployed on Vercel, with the locked AblePaine brand system, per-lane visual skin tokens, self-hosted typography, first-party Umami analytics hook, and a strictly typed, unit-tested data catalog ready for Steps 1–2.
+Upgrade `ablepaine.com` from the Step 0 baseline into the launch-ready **3-lane Studio Hub** so any visitor understands AblePaine within 5 seconds without cross-lane confusion, can subscribe with topic-segmented interests via Kit, and can review the studio's manifesto, self-serve support/install-verification guides, and plain-English terms/refund policy (required for Paddle Merchant of Record onboarding).
 
-**Scope boundary:** Do **not** build out the full Step 1 Studio Home redesign, `/manifesto`, `/support`, `/terms`, or Step 2 dedicated product pages yet. Step 0 ships the clean Astro foundation, shared layout shell, preserved `/privacy` page, updated technical SEO files, and a minimal data-driven `/` baseline proving all tokens, assets, and catalog data work end-to-end.
+**Scope boundary:** Do **not** build dedicated `/apps/[slug]`, `/games/[slug]`, or `/compare/[slug]` routes yet (those ship in Steps 2 and 3). All product cards on `/` link cleanly to `#newsletter` for launch news until Step 2 introduces individual product pages.
 
 ---
 
 ## Hard Constraints (Non-Negotiable)
-1. **Preserve Existing Repo Wiring & Assets:**
-   - Work in place on the existing repo; do **not** delete `.vercel/` (if present), git history, or `vercel.json` domain/clean-URL routing rules.
-   - Inventory and preserve all existing locked brand assets (Chevron Cut SVG/favicons, Zilla Slab Bold horizontal lockups `logo-site-primary-w1200.png` / `w600.png` and reversed navy variants) under `public/`. Do **not** redraw, modify, or replace the official mark or lockup.
-2. **Astro Static Output + Tailscale Networking:**
-   - Configure `astro.config.mjs` with `site: 'https://www.ablepaine.com'`, `output: 'static'`, and `@astrojs/sitemap`.
-   - Dev server MUST bind to `0.0.0.0` (never `127.0.0.1` or `localhost`) and read the port allocated in `docs/ARCHITECTURE.md` (with `Number(process.env.PORT)` override).
-   - Strict TypeScript (`tsconfig.json` extending `astro/tsconfigs/strict`).
-   - Zero unnecessary client JavaScript (only minimal vanilla JS for the mobile nav drawer toggle).
-3. **Strict Privacy & Zero Third-Party Calls:**
-   - **Self-hosted fonts only** (`@fontsource/zilla-slab`, `@fontsource/libre-franklin`, `@fontsource/ibm-plex-mono` or local `.woff2` in `public/fonts/`). **Zero** calls to `fonts.googleapis.com`, `fonts.gstatic.com`, CDNs, Google Analytics, or Meta Pixel.
-   - **First-party Umami hook:** Wire `BaseLayout.astro` to conditionally render `<script defer src={umamiSrc} data-website-id={umamiId}></script>` **only** when `import.meta.env.PUBLIC_UMAMI_SRC` and `import.meta.env.PUBLIC_UMAMI_WEBSITE_ID` are both non-empty. Document both variables in `.env.example` (do not commit real secrets or `.env`).
-4. **Standing Content & Copy Rules (Apply to Every Public File & Data Entry):**
-   - **Scrub any personal, farm-name, or location references** left over from the Nov 19 baseline (specifically remove any farm name on HerdRow). Zero founder personal details or location information anywhere in `src/` or `public/`.
-   - Zero references to how the studio's work is produced.
-   - Warm, concrete, plain nouns, no SaaS buzzwords, no hype, never promise unshipped features or dates.
-5. **Workflow v2.3 Code Rules:**
-   - Every source file in `src/` MUST stay **<= 350 lines** (hard fail in `scripts/verify.sh`).
-   - Do **not** edit `docs/PROMPT.md` or `scripts/verify.sh`. Do **not** run `git push`.
-   - Update `docs/STATUS.md` when finished.
+1. **Locked Brand System & Official Lockups:**
+   - Adopt the official **Zilla Slab Bold** horizontal lockup PNGs now in `public/assets/` (inspect the exact filenames in `public/assets/` and pair the primary light-ground or reversed navy variant to match the header background contrast cleanly; provide `srcset` for `w600`/`w1200` where present and clean `alt="AblePaine"`).
+   - Keep **Core Meld** (`#16233F`, `#232428`, `#A63D29`, `#B87333`, `#FAFCF8`) as the default studio ground and apply the scoped `[data-lane="..."]` tokens cleanly so the three lanes feel unmistakably distinct.
+2. **Standing Content & Copy Rules:**
+   - **Zero** founder personal details, farm names, or location information anywhere in copy, metadata, or legal text.
+   - **Zero** references to how the studio's work is produced.
+   - Warm, concrete, human, direct voice: plain nouns (*"Free Web Tools"*, *"Calculators"*, *"Coming soon"*), natural contractions, zero SaaS buzzwords, zero hype, zero fake urgency, never promise unshipped features or dates.
+3. **Locked Turn 2 Product & Portfolio Rulings:**
+   - **PlotMyCash:** Linux + Windows Day 1; label macOS explicitly as `"macOS in progress"`. Show family plate *"Part of the PlotMy Ledger Family"* (no sibling ship dates).
+   - **HerdRow:** `Rust Mono` accent treatment; carry the *"Herd & Land family"* line (NOT a suite upsell). **NO price locked anywhere.**
+   - **Breaker's Reach:** Locked pitch — sci-fi frontier **co-op colony survival** in the MARA / Reef frontier setting, offline-capable with P2P/LAN play, zero microtransactions, zero live-service servers.
+   - **The Last Dynamo:** Clearly tagged `"In Pre-Production"` with a crisp **typographic spec-card** treatment (no placeholder/fake artwork, no promised release date).
+   - **Lane C Free Web Tools:** Exactly 4 live links (**DoughMatrix**, **MicroRadicle**, **Saponis**, **Weekend Atlas**). **Omit** PlotMySolar, Arc Frontier, KEEL, Hull Breach, and NoteNest everywhere.
+   - **Refund Policy:** Studio-wide **30-day no-questions-asked refund policy**.
+4. **Strict Privacy & Technical Hygiene:**
+   - Keep self-hosted fonts and the optional first-party Umami env-var hook in `BaseLayout.astro` intact. **Zero** third-party scripts, trackers, or external font CDNs.
+   - Minimal vanilla JS only (mobile nav drawer; use native HTML `<details>` for FAQ accordions so they work with zero JS).
+   - Every source file under `src/` MUST remain **<= 350 lines** (split into focused components under `src/components/`).
+   - Do **not** edit `docs/PROMPT.md` or `scripts/verify.sh`. Do **not** run `git push`. Update `docs/STATUS.md` when finished.
 
 ---
 
 ## Deliverables
 
-### 1. Astro + Vitest Project Scaffold
-- Initialize Astro (static) + TypeScript + Vitest (`package.json` scripts: `dev`, `build`, `preview`, `check` -> `astro check`, `test` -> `vitest run`).
-- Preserve/update `vercel.json` so clean URLs and `ablepaine.com` -> `https://www.ablepaine.com` canonical redirects remain intact for Astro's `dist/` output.
-- Keep `public/robots.txt` and `public/llms.txt` intact and updated to reflect the locked rulings below (remove any stale farm name, Windows-only PlotMyCash claim, or inaccurate Breaker's Reach copy).
+### 1. Header & Footer Polish (`src/components/Header.astro`, `src/components/Footer.astro`)
+- **Header:**
+  - Render the official Zilla Slab Bold PNG lockup from `public/assets/` (crisp sizing, proper aspect ratio, zero layout shift).
+  - Clean single-row desktop nav + accessible mobile drawer (`375px` clean, no horizontal overflow):
+    - `Desktop Apps` (`/#apps`)
+    - `Indie Games` (`/#games`)
+    - `Free Tools` (`/#tools`)
+    - `Manifesto` (`/manifesto`)
+    - `Support` (`/support`)
+    - Accent link/button: `Get Launch News` (`/#newsletter`)
+- **Footer:**
+  - Compact studio mark/wordmark, AblePaine LLC copyright, `contact@ablepaine.com`, `@AblePaineLLC`, GitHub `AblePaine`.
+  - Direct links to `/manifesto`, `/support`, `/terms`, `/privacy`, and `/llms.txt` (zero 404s).
 
-### 2. Locked Brand System & Per-Lane Skin Tokens (`src/styles/`)
-Create modular CSS files (each well under 350 lines):
-- `src/styles/tokens.css`:
-  - **Core Meld (default `:root`):**
-    - `--ap-ink: #16233F` (Lab Ink)
-    - `--ap-charcoal: #232428` (Warm Charcoal)
-    - `--ap-rust: #A63D29` (Rust Red)
-    - `--ap-copper: #B87333` (Bench Copper)
-    - `--ap-paper: #FAFCF8` (Paper)
-  - Typography variables: `--font-display` (Zilla Slab Bold), `--font-sans` (Libre Franklin + system sans), `--font-mono` (IBM Plex Mono + monospace).
-  - Consistent spacing, border, radius, and container-width tokens.
-- `src/styles/skins.css`:
-  - Scoped `[data-lane="..."]` CSS custom-property palettes ready for Steps 1–2:
-    - `core-meld` (Studio default: Lab Ink, Charcoal, Copper, Rust, Paper)
-    - `copper-works` (Lane C Free Web Tools: blue-steel + brushed copper + bronze plate accents)
-    - `neon-circuit` (Lane B Indie Games: cyan / magenta / violet accents on near-black surface)
-    - `rust-mono` (Rural / Ranch tools such as HerdRow: mottled rust patina accents on grained paper)
-- `src/styles/base.css`: Reset, typography defaults, accessible focus states, responsive layout utilities.
+### 2. Redesigned 3-Lane Studio Home (`src/pages/index.astro` + modular `src/components/home/*`)
+Break into clean components (each `<= 350` lines):
+- **Hero & Spec Plate (`HeroSpecPlate.astro`):**
+  - Clear 5-second positioning: *"The Anti-Subscription Software Studio"* + concrete 1–2 sentence subhead explaining buy-once, offline-first desktop apps and indie games with no accounts, no subscriptions, and no telemetry.
+  - Tactile **Spec Plate** (`IBM Plex Mono`, copper rule accents): `License: Buy once · Monthly Rent: $0 · Telemetry: 0 bytes · Refunds: 30-day no-questions-asked`.
+  - Honest pre-launch status note driven dynamically from `products.ts` (renders honest *"Nothing is on sale yet — sign up below for launch news"* while all products are `coming_soon`).
+  - Three quick lane-jump pills (*Desktop Apps · Indie Games · Free Web Tools*) so a rancher, budgeter, or gamer lands in their lane in one click.
+- **Lane A — Desktop Apps (`#apps`, `AppsLane.astro`):**
+  - Core Meld section header explaining native cross-platform desktop apps with open local files.
+  - Renders `plotmycash` (*Launching First*, Core Meld card, Linux + Windows + `"macOS in progress"` chips, *PlotMy Ledger Family* line) and `herdrow` (`Rust Mono` card accent, *Herd & Land family* non-upsell line, no price) cleanly from `src/data/products.ts`.
+  - Each card includes a concise *"What we refuse to add"* line (e.g., no Plaid/cloud lock-in; no barn-signal dependency) and an honest CTA (`Get launch news →` linking to `#newsletter`).
+- **Lane B — Indie Games (`#games`, `GamesLane.astro`):**
+  - Full-bleed dark **Neon Circuit** band (`data-lane="neon-circuit"`) visually separating games from business/ranch apps.
+  - Renders `breakers-reach` (featured card with MARA / Reef co-op colony survival + offline/P2P/LAN pitch) and `the-last-dynamo` (clean **typographic spec-card** layout tagged `"In Pre-Production"` with Tesla-punk space-western tactics pitch and zero fake artwork).
+- **Lane C — Free Web Tools (`#tools`, `ToolsLane.astro`):**
+  - Distinct **Copper Works** band (`data-lane="copper-works"`) showcasing zero-account free calculators and field guides.
+  - Renders the 4 verified live tools from `src/data/engines.ts` (**DoughMatrix**, **MicroRadicle**, **Saponis**, **Weekend Atlas**) with plain-noun labels and external links (`target="_blank" rel="noopener noreferrer"`).
+- **Manifesto & Fair Versioning Strip (`ManifestoStrip.astro`):**
+  - Four concise principles (*Buy once · Offline-first · No accounts · `v1.x` free forever*) + link to `/manifesto`.
+- **Segmented Kit Newsletter Capture (`#newsletter`, `src/data/newsletter.ts` + `src/components/NewsletterForm.astro`):**
+  - Create `src/data/newsletter.ts` holding the preserved live Kit form `actionUrl` (carried over from Step 0's working form) and the **4 interest segments**:
+    1. `finance_business` — *Finance & Business Apps* (`kitTagId: null` until founder populates from Kit)
+    2. `ranch_rural` — *Ranch & Rural Tools* (`kitTagId: null`)
+    3. `indie_games` — *Indie Games* (`kitTagId: null`)
+    4. `all_releases` — *All Studio Releases* (`kitTagId: null`, default checked)
+  - In `NewsletterForm.astro`: render an accessible `<fieldset>` with all 4 interest checkboxes + email input + submit button.
+  - **Safe submission rule:** When a segment's `kitTagId` is non-null, render `name="tags[]"` with `value={segment.kitTagId}` so Kit tags the subscriber natively; when `kitTagId` is `null`, omit `name="tags[]"` (keep `data-kit-segment={segment.key}`) so the umbrella Kit signup submits cleanly without invalid tag-ID errors until the founder plugs in the 4 IDs.
+  - Include a plain-English low-frequency promise and link to `/privacy`.
 
-### 3. Shared Layout Shell (`src/layouts/BaseLayout.astro` + `src/components/`)
-- `BaseLayout.astro`:
-  - `<head>` with `<link rel="canonical" ...>` (`https://www.ablepaine.com/...`), Open Graph / Twitter meta defaults, Chevron Cut favicons, self-hosted fonts, optional first-party Umami `<script>` from env vars.
-  - Accessible skip-to-content link, `<Header />`, `<main>`, `<Footer />`.
-- `Header.astro`: Official Zilla Slab Bold horizontal lockup linking to `/`, clean minimal nav links (pointing only to live Step 0 anchors/routes — zero 404 links), responsive mobile drawer toggle (accessible `aria-expanded` + Escape key close).
-- `Footer.astro`: AblePaine LLC copyright, `contact@ablepaine.com`, `@AblePaineLLC`, GitHub `AblePaine`, and live links (`/privacy`, `/llms.txt`).
+### 3. Core Trust & Legal Pages
+- **`src/pages/manifesto.astro` (`/manifesto`):**
+  - Full AblePaine doctrine: Anti-Subscription, Offline & Local-First (open SQLite/CSV/JSON/PDF/HTML files, zero telemetry), No Forced Accounts, Cross-Platform Desktop First.
+  - **Fair Versioning Policy Table (`v1.x` vs. `v2.0+`):** Plain-English comparison showing `v1.x` updates are free forever, optional `v2.0+` upgrades or optional add-on packs never break, nag, or expire `v1.x`.
+- **`src/pages/support.astro` (`/support`):**
+  - Clear expectation box upfront: **Self-serve guides + async email (`contact@ablepaine.com`) — zero live chat, zero phone trees, zero chatbots.**
+  - Native `<details>` FAQ accordion (zero JS) covering: buy-once updates via `downloads.ablepaine.com` (no account needed), offline license verification (never phones home), local backups/migration, and the 30-day no-questions-asked refund process.
+  - **Install Trust & Checksum Verification Guide:**
+    - Calm, plain-English walkthrough for **Windows SmartScreen** (*More info → Run anyway*) and **macOS Gatekeeper** (*System Settings → Privacy & Security → Open Anyway*) explaining why independent installers show warnings prior to code-signing/notarization completion.
+    - Copy-ready **SHA-256 verification commands** in `IBM Plex Mono` spec plates for Windows PowerShell (`Get-FileHash`), Linux (`sha256sum`), and macOS (`shasum -a 256`).
+- **`src/pages/terms.astro` (`/terms`):**
+  - Structured cleanly for Merchant of Record (Paddle Billing) underwriting:
+    1. **Perpetual Buy-Once License & Fair Versioning** (`v1.x` updates free forever; personal/business use on the buyer's own devices; no DRM phone-home).
+    2. **30-Day No-Questions-Asked Refund Policy** (studio-wide, full refund within 30 days by emailing `contact@ablepaine.com` with receipt/order ID).
+    3. **Orders, Taxes & Merchant of Record** (direct checkout handled by AblePaine's Merchant of Record for payment processing, receipts, and applicable sales tax/VAT/GST).
+    4. **Records-Only Software Boundary** (clear, prominent plain-English disclaimer: AblePaine desktop apps are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports; users own and verify their records and backups).
+    5. **Warranty & Liability** (plain-English standard software terms for AblePaine LLC; zero founder personal/location details).
+- **Update `public/llms.txt`:** Include `/manifesto`, `/support`, `/terms`, and the 30-day refund / records-only summary cleanly.
 
-### 4. Typed Data Catalogs (`src/data/`)
-Create strictly typed TypeScript schemas and data modules:
-- `src/data/types.ts`: Interfaces for `Product`, `Suite`, `WebEngine`, `PlatformTarget`, `ProductStatus` (`'coming_soon' | 'wishlist' | 'live'`), `LaneSkin`, and `DownloadSpec` (pointing to `https://downloads.ablepaine.com/...` with `sha256` field).
-- `src/data/suites.ts`:
-  - `plotmy-ledger` (*PlotMy Ledger Family* — shared local-ledger bones; family membership only, no ship dates or implied promises).
-  - `herd-and-land` (*Herd & Land Family* — family line for HerdRow; explicitly flagged `isSuiteUpsell: false`).
-- `src/data/products.ts` — **Exactly 4 public catalog records** (single-flag `status` ready for Step 2 dual-state flip):
-  1. **`plotmycash`**:
-     - `lane: 'apps'`, `skin: 'core-meld'`, `status: 'coming_soon'`, `featuredOrder: 1`, `badge: 'Launching First'`, `suiteId: 'plotmy-ledger'`
-     - `platforms`: Linux (`shipping`), Windows (`shipping`), macOS (`in_progress`, label: `'macOS in progress'`)
-     - `pricing`: `{ currency: 'USD', standard: 49, founding: 39, foundingEndsDate: null, refundDays: 30 }`
-     - `checkout`: `{ provider: 'paddle', priceId: null, downloadBaseUrl: 'https://downloads.ablepaine.com/plotmycash' }`
-     - Copy highlights: Buy-once, offline cash-flow forecaster; local SQLite, CSV/OFX/QIF import, zero Plaid/bank-login middleman.
-  2. **`herdrow`**:
-     - `lane: 'apps'`, `skin: 'rust-mono'`, `status: 'coming_soon'`, `featuredOrder: 2`, `suiteId: 'herd-and-land'` (non-upsell family line)
-     - `pricing: null` (**MUST remain `null` — do NOT enter $79 or any price anchor**)
-     - Copy highlights: Offline cattle & livestock herd ledger for small-to-mid ranches; chute processing, calving/breeding, grazing, CattleMax import. **Zero farm name or location info.**
-  3. **`breakers-reach`**:
-     - `lane: 'games'`, `skin: 'neon-circuit'`, `status: 'coming_soon'`, `featuredOrder: 3`, `stage: 'active_dev'`
-     - Locked pitch: Sci-fi frontier **co-op colony survival** in the MARA / Reef frontier setting; offline-capable with P2P/LAN play; zero microtransactions, zero live-service servers.
-  4. **`the-last-dynamo`**:
-     - `lane: 'games'`, `skin: 'neon-circuit'`, `status: 'coming_soon'`, `featuredOrder: 4`, `stage: 'pre_production'`, `visualTreatment: 'typographic_spec_card'`
-     - Clearly tagged `"In Pre-Production"`; turn-based grid tactics in a dusty, blue-collar Tesla-punk space-western frontier; no concept graphic required; no promised release date.
-  - **Excluded from `products.ts`:** `Arc Frontier`, `KEEL`, `Hull Breach`, `NoteNest`.
-- `src/data/engines.ts` — **Exactly 4 verified live Lane C tools:**
-  1. `DoughMatrix` (`https://doughmatrix.com`)
-  2. `MicroRadicle` (`https://microradicle.com`)
-  3. `Saponis` (`https://saponis.app`)
-  4. `Weekend Atlas` (`https://myweekendatlas.com`)
-  - **Excluded from `engines.ts`:** `PlotMySolar` web engine (no verified live URL yet).
-
-### 5. Baseline Pages & Schema Hygiene Tests
-- `src/pages/index.astro`: Clean, honest pre-launch baseline rendered inside `BaseLayout` directly from `src/data/products.ts` and `src/data/engines.ts` (preserving the live Spec Plate hero, four-principles summary, honest Coming Soon lede, Kit newsletter form preserved from the existing baseline, and rendering the 4 catalog cards + 4 Lane C links using their lane skins — ready for Step 1's full redesign).
-- `src/pages/privacy.astro`: Port the live `/privacy` policy cleanly into `BaseLayout`, ensuring it accurately states zero telemetry in products, no third-party trackers/ad scripts, and cookie-free first-party analytics only.
-- `src/data/__tests__/catalog.test.ts` (Vitest):
-  - Validates all `products`, `suites`, and `engines` records (non-empty slugs, valid `status`, valid `skin`, valid `https://` URLs).
-  - Asserts `plotmycash` has Linux & Windows as `'shipping'`, macOS as `'in_progress'`, standard price `49`, founding price `39`, and `refundDays === 30`.
-  - Asserts `herdrow.pricing === null`.
-  - Asserts `the-last-dynamo.stage === 'pre_production'` and `visualTreatment === 'typographic_spec_card'`.
-  - Asserts `engines` has exactly 4 verified live tools (including `myweekendatlas.com`) and excludes `PlotMySolar`.
-  - Asserts excluded titles (`NoteNest`, `Arc Frontier`, `KEEL`, `Hull Breach`) do not appear in `src/data/`.
-  - Scans `src/` and `public/llms.txt` to fail if third-party tracker URLs (`google-analytics.com`, `googletagmanager.com`, `connect.facebook.net`, `fonts.googleapis.com`) appear anywhere.
+### 4. Automated Hygiene Tests (`src/data/__tests__/step1.test.ts`)
+- Validate `newsletter.ts` defines the exact 4 required interest segments and preserves a valid `https://` Kit form action URL.
+- Scan all `src/pages/*.astro`, `src/components/**/*.astro`, and `public/llms.txt` to assert:
+  - Zero third-party tracker/font domains (`fonts.googleapis.com`, `google-analytics.com`, `googletagmanager.com`, `connect.facebook.net`).
+  - Zero excluded titles (`NoteNest`, `Arc Frontier`, `KEEL`, `Hull Breach`, `PlotMySolar`).
+  - No `$79` price string leaking onto HerdRow or anywhere on the site.
 
 ---
 
 ## Acceptance Criteria
-- `npx astro check`, `npm test`, and `npm run build` all pass with zero errors.
-- `scripts/verify.sh` passes green (including `<= 350` lines per file in `src/`).
-- Production build outputs clean static HTML/CSS in `dist/` with `sitemap-index.xml` / `sitemap-0.xml`, `/privacy`, `/robots.txt`, and `/llms.txt`.
-- Zero network requests to Google Fonts or any third-party analytics/ad domain when loading `/` or `/privacy` in a browser.
-- Every Turn 2 ruling is reflected accurately in data and rendered copy (no farm name, PlotMyCash Linux + Windows + "macOS in progress", HerdRow price unset, Breaker's Reach co-op colony survival MARA/Reef pitch, The Last Dynamo "In Pre-Production" typographic spec card, 4 Lane C links including Weekend Atlas).
+- `./scripts/verify.sh` passes green (`astro check`, `vitest run`, `astro build`, every `src/` file `<= 350` lines).
+- Official Zilla Slab Bold PNG lockup renders crisply in the header (no broken image, proper contrast).
+- All 3 lanes on `/` are visually distinct (`Core Meld` / `Rust Mono` / `Neon Circuit` / `Copper Works`) with zero layout overflow at `375px` mobile and `1280px+` desktop.
+- `/manifesto`, `/support`, `/terms`, and `/privacy` all render inside `BaseLayout` with clean `www.ablepaine.com` canonicals and zero dead links.
+- Segmented Kit form displays all 4 checkboxes cleanly and submits safely to the existing Kit endpoint without invalid tag errors.
 
 ---
 
 ## Pip Verification & Commit
 - Run `./scripts/verify.sh` (confirm zero errors, zero `>350`-line source files, eyeball any `localhost` warnings).
-- Spot-check built `dist/index.html` and `dist/privacy/index.html` for: (1) zero third-party script/font URLs, (2) zero farm-name/location remnants, (3) `www.ablepaine.com` canonical link tag.
-- Start the Astro dev server bound to `0.0.0.0:<allocated-port>`, update `docs/CODEBASE_MAP.md` & `docs/STATUS.md`, and commit with: `feat(m0.0): scaffold Astro static site, locked brand tokens, and typed product catalog`.
+- Spot-check built `dist/` pages (`/`, `/manifesto`, `/support`, `/terms`, `/privacy`) for: (1) official lockup image loads from `/assets/`, (2) zero third-party script/font URLs, (3) zero farm/location or excluded-title strings, (4) `www.ablepaine.com` canonical tags.
+- Restart/confirm the Astro dev server on `http://100.81.87.117:5177/`, update `docs/CODEBASE_MAP.md` & `docs/STATUS.md`, and commit with: `feat(m1.0): redesign 3-lane Studio Home, segmented Kit form, and /manifesto, /support, /terms`.
 
 ## Pip Test Round Checklist
-1. **Home renders cleanly with locked brand shell:** Open `http://<z4-host>:<port>/` in desktop and mobile (`375px`) viewports → Official Zilla Slab Bold lockup renders in the header, Spec Plate hero uses Core Meld colors (`#16233F`, `#A63D29`, `#B87333`, `#FAFCF8`), no broken images or console errors, and mobile nav drawer opens/closes cleanly.
-2. **Zero third-party requests & self-hosted fonts:** Inspect browser Network tab on `/` and `/privacy` → zero requests to `fonts.googleapis.com`, `fonts.gstatic.com`, Google Analytics, or any third-party domain; Zilla Slab, Libre Franklin, and IBM Plex Mono load locally; Umami script is omitted cleanly when env vars are unset (no console error).
-3. **Catalog data & Turn 2 rulings verified on `/`:** Inspect the rendered cards on `/` → PlotMyCash shows Linux + Windows and `"macOS in progress"` (not Day-1 macOS); HerdRow displays zero farm/location references and no locked price; Breaker's Reach describes sci-fi frontier co-op colony survival (MARA/Reef, offline/P2P/LAN); The Last Dynamo displays `"In Pre-Production"` with a typographic spec-card treatment; `Arc Frontier`, `KEEL`, `Hull Breach`, and `NoteNest` do not appear anywhere.
-4. **Lane C free tools & `/privacy` navigation:** Verify all 4 Lane C links on `/` point to `doughmatrix.com`, `microradicle.com`, `saponis.app`, and `myweekendatlas.com` (and PlotMySolar is absent); click `/privacy` in the footer → renders cleanly inside `BaseLayout` with zero-telemetry / cookie-free first-party policy and returns to `/` cleanly.
-5. **Technical SEO & static build artifacts:** Fetch `/robots.txt`, `/llms.txt`, and verify `dist/sitemap-index.xml` exists → `llms.txt` matches the locked rulings (no farm name, no Windows-only PlotMyCash claim, accurate Breaker's Reach pitch) and `<link rel="canonical">` uses `https://www.ablepaine.com`.
+1. **Official lockup & 5-second Hero on `/`:** Open `http://100.81.87.117:5177/` at desktop (`1280px`) and mobile (`375px`) → Official Zilla Slab Bold PNG lockup renders cleanly from `/assets/` (HTTP 200), Hero Spec Plate displays the anti-subscription positioning and honest pre-launch status, header nav and mobile drawer open/close with zero horizontal overflow or console errors.
+2. **Visual separation across all 3 lanes:** Scroll `/` through `#apps`, `#games`, and `#tools` → Desktop Apps (`PlotMyCash` with Linux/Windows + `"macOS in progress"` + *PlotMy Ledger Family*; `HerdRow` with Rust Mono accent, *Herd & Land family*, no price, no farm name), Indie Games (dark Neon Circuit band with `Breaker's Reach` co-op colony survival pitch and `The Last Dynamo` `"In Pre-Production"` typographic spec card), and Free Web Tools (Copper Works band with exactly 4 live links including `myweekendatlas.com`, no PlotMySolar) are all visually distinct and accurate.
+3. **Segmented Kit form UI & safe markup:** Inspect `#newsletter` on `/` → All 4 interest checkboxes (*Finance & Business Apps*, *Ranch & Rural Tools*, *Indie Games*, *All Studio Releases* default-checked) render with accessible labels, form `action` points to the live Kit endpoint, and unconfigured `null` tag IDs do not emit broken empty `tags[]` inputs.
+4. **Core trust pages render cleanly with zero dead links:** Navigate via header/footer links to `/manifesto`, `/support`, `/terms`, and `/privacy` → `/manifesto` shows the `v1.x` vs. `v2.0+` Fair Versioning table; `/support` shows async-email boundary, native `<details>` FAQs opening/closing cleanly, and SmartScreen/Gatekeeper + SHA-256 commands; `/terms` shows the 30-day no-questions-asked refund policy, Merchant of Record billing note, and prominent Records-Only disclaimer; zero 404s or broken anchors.
+5. **Privacy, SEO & hygiene checks:** Inspect browser Network tab across `/` and `/terms` and fetch `/llms.txt` → Zero requests to Google Fonts or any third-party analytics/ad domain; canonical tags use `https://www.ablepaine.com/...`; `/llms.txt` reflects `/manifesto`, `/support`, and `/terms` with zero excluded titles or personal/location text.
