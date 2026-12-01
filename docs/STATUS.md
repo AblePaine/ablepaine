@@ -21,7 +21,7 @@
 - **Step 2:** Dedicated product pages and dual-state catalog status flip (`coming_soon` -> `live` / `wishlist`).
 
 ## Pip Verification — 2026-12-01
-- Independent re-runs by Pip:  0 errors,  8/8,  clean, longest  file 280 lines,  audit clean (zero third-party URLs; the only farm-name string in the repo is the test suite's own forbidden-remnants list).
-- ,  were absent from the repo baseline (builder noted this); equivalent checks run directly. A repo-local verify script remains an open Step 1 candidate.
-- Official site lockup PNGs (primary + reversed, w1200/w600) added to  from the locked brand package — they were absent from the GitHub baseline.  still renders the SVG mark + Zilla Slab Bold wordmark for Step 0; adopting the PNG lockup in the header is a Step 1 call.
-- Dev port allocated: **5177** (PORTS.md). Dev server runs on the Strix (build seat) at .
+- Independent re-runs by Pip: `astro check` 0 errors, `vitest` 8/8, `astro build` clean, longest `src/` file 280 lines, `dist/` audit clean (zero third-party URLs; the only farm-name string in the repo is the test suite's own forbidden-remnants list).
+- `scripts/verify.sh` and `AGENTS.md` were absent from the repo baseline (builder noted this); equivalent checks run directly. A repo-local verify script remains an open Step 1 candidate.
+- Official site lockup PNGs (primary + reversed, w1200/w600) added to `public/assets/` from the locked brand package — they were absent from the GitHub baseline. `Header.astro` still renders the SVG mark + Zilla Slab Bold wordmark for Step 0; adopting the PNG lockup in the header is a Step 1 call.
+- Dev port allocated: **5177** (PORTS.md). Dev server runs on the Strix (build seat) at `http://100.81.87.117:5177/`.
