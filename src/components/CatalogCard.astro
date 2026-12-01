@@ -9,6 +9,7 @@ interface Props {
 const { product } = Astro.props;
 const suite = getSuiteById(product.suiteId);
 const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
+const productHref = `/${product.lane}/${product.slug}`;
 
 const familyLine =
   product.suiteId === 'plotmy-ledger'
@@ -57,7 +58,7 @@ const familyLine =
     )
   }
 
-  <h3>{product.name}</h3>
+  <h3><a href={productHref}>{product.name}</a></h3>
   <p class="card-tagline">{product.tagline}</p>
   <p class="card-summary">{product.summary}</p>
 
@@ -104,8 +105,8 @@ const familyLine =
       )
     }
 
-    <a class="card-cta" href="#newsletter">
-      Get launch news <span aria-hidden="true">&rarr;</span>
+    <a class="card-cta" href={productHref}>
+      Explore {product.name} <span aria-hidden="true">&rarr;</span>
     </a>
   </div>
 </article>

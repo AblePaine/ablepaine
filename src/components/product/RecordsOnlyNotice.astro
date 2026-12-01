@@ -1,0 +1,81 @@
+---
+import type { Product } from '../../data/types';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+{
+  product.recordsOnlyNotice && (
+    <section class="records-section" data-lane={product.skin} aria-labelledby="records-only-heading">
+      <div class="container">
+        <aside class="records-plate">
+          <p class="records-kicker mono">RECORDS-ONLY SOFTWARE NOTICE</p>
+          <h2 id="records-only-heading">Local records &amp; calculations only</h2>
+          <p>{product.recordsOnlyNotice}</p>
+          <p class="records-link">
+            Read the full boundary and studio refund terms in our{' '}
+            <a href="/terms">Terms &amp; Refund Policy</a>.
+          </p>
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .records-section {
+    background-color: var(--skin-bg);
+    color: var(--skin-text);
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--skin-border);
+  }
+
+  .records-plate {
+    background: var(--skin-surface);
+    border: 1px solid var(--skin-border);
+    border-left: 5px solid var(--skin-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-6);
+    max-width: 48rem;
+  }
+
+  .records-kicker {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--skin-accent);
+  }
+
+  .records-plate h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-xl);
+    color: var(--skin-heading);
+  }
+
+  .records-plate p {
+    margin: 0 0 var(--space-3);
+    font-size: 0.95rem;
+    color: var(--skin-text);
+  }
+
+  .records-plate .records-link {
+    margin-bottom: 0;
+    font-size: var(--text-sm);
+    color: var(--skin-muted);
+  }
+
+  .records-link a {
+    color: var(--skin-link);
+    font-weight: 600;
+  }
+
+  @media (max-width: 560px) {
+    .records-plate {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+</style>

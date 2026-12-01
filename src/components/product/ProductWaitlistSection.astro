@@ -1,0 +1,67 @@
+---
+import NewsletterForm from '../NewsletterForm.astro';
+import type { Product } from '../../data/types';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<section
+  id="product-waitlist"
+  class="waitlist-section"
+  data-lane={product.skin}
+  aria-labelledby="product-waitlist-heading"
+>
+  <div class="container">
+    <div class="waitlist-plate">
+      <p class="kicker waitlist-kicker">LAUNCH DISPATCH</p>
+      <h2 id="product-waitlist-heading" class="section-title waitlist-title">
+        Hear when {product.name} ships
+      </h2>
+      <p class="section-lede waitlist-lede">
+        Your matching interest lane is pre-selected below. We only send short notes when builds or
+        wishlist pages open &mdash; never filler.
+      </p>
+      <NewsletterForm defaultSegment={product.kitSegmentKey} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .waitlist-section {
+    background-color: var(--skin-bg);
+    color: var(--skin-text);
+    padding-block: var(--space-8) var(--space-12);
+    border-top: 1px solid var(--skin-border);
+  }
+
+  .waitlist-plate {
+    background: var(--skin-surface);
+    border: 1px solid var(--skin-border);
+    border-top: 4px solid var(--skin-rule);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-6);
+    box-shadow: var(--shadow-card);
+  }
+
+  .waitlist-kicker {
+    color: var(--skin-accent-secondary);
+  }
+
+  .waitlist-title {
+    color: var(--skin-heading);
+  }
+
+  .waitlist-lede {
+    color: var(--skin-muted);
+  }
+
+  @media (max-width: 560px) {
+    .waitlist-plate {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+</style>

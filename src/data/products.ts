@@ -1,3 +1,4 @@
+import { productDetails } from './productDetails';
 import type { Product } from './types';
 
 export const products: readonly Product[] = [
@@ -38,6 +39,7 @@ export const products: readonly Product[] = [
       priceId: null,
       downloadBaseUrl: 'https://downloads.ablepaine.com/plotmycash',
     },
+    ...productDetails.plotmycash,
   },
   {
     slug: 'herdrow',
@@ -69,6 +71,7 @@ export const products: readonly Product[] = [
       priceId: null,
       downloadBaseUrl: 'https://downloads.ablepaine.com/herdrow',
     },
+    ...productDetails.herdrow,
   },
   {
     slug: 'breakers-reach',
@@ -96,6 +99,7 @@ export const products: readonly Product[] = [
     ],
     pricing: null,
     checkout: null,
+    ...productDetails['breakers-reach'],
   },
   {
     slug: 'the-last-dynamo',
@@ -119,9 +123,14 @@ export const products: readonly Product[] = [
     platforms: [],
     pricing: null,
     checkout: null,
+    ...productDetails['the-last-dynamo'],
   },
 ] as const;
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);
+}
+
+export function getProductCanonicalPath(product: Pick<Product, 'lane' | 'slug'>): string {
+  return `/${product.lane}/${product.slug}`;
 }

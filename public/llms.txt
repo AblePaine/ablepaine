@@ -4,13 +4,13 @@
 
 ## Lane A — Applications (Coming Soon)
 
-- **PlotMyCash** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund.
-- **HerdRow** (In Development — Herd & Land family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced.
+- **[PlotMyCash](https://www.ablepaine.com/apps/plotmycash)** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund. We never collect or store your data.
+- **[HerdRow](https://www.ablepaine.com/apps/herdrow)** (In Development — Herd & Land family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced. We never collect or store your data.
 
 ## Lane B — Indie Games (Coming Soon)
 
-- **Breaker's Reach** (In Active Development): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. Offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers.
-- **The Last Dynamo** (In Pre-Production): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier. No release date announced.
+- **[Breaker's Reach](https://www.ablepaine.com/games/breakers-reach)** (In Active Development): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. 100% offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers, no forced accounts.
+- **[The Last Dynamo](https://www.ablepaine.com/games/the-last-dynamo)** (In Pre-Production): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier. 100% offline-capable; no artwork or release date announced.
 
 ## Lane C — Free Web Tools (Live, No Account)
 
@@ -29,6 +29,10 @@
 ## Pages & Contact
 
 - Home: https://www.ablepaine.com/
+- PlotMyCash: https://www.ablepaine.com/apps/plotmycash
+- HerdRow: https://www.ablepaine.com/apps/herdrow
+- Breaker's Reach: https://www.ablepaine.com/games/breakers-reach
+- The Last Dynamo: https://www.ablepaine.com/games/the-last-dynamo
 - Manifesto: https://www.ablepaine.com/manifesto
 - Support & Install Verification: https://www.ablepaine.com/support
 - Terms & Refund Policy: https://www.ablepaine.com/terms

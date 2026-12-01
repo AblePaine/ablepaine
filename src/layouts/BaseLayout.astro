@@ -14,6 +14,7 @@ import '../styles/base.css';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { buildOrganizationJsonLd } from '../data/jsonLd';
 import type { LaneSkin } from '../data/types';
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
   canonicalPath?: string;
   lane?: LaneSkin;
   ogImage?: string;
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   canonicalPath,
   lane = 'core-meld',
   ogImage = 'https://www.ablepaine.com/assets/mark-color-on-ink-512.png',
+  jsonLd = [],
 } = Astro.props;
 
 const siteBase = Astro.site ?? new URL('https://www.ablepaine.com');
@@ -39,16 +42,7 @@ const umamiSrc = (import.meta.env.PUBLIC_UMAMI_SRC ?? '').trim();
 const umamiId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '').trim();
 const enableUmami = Boolean(umamiSrc && umamiId);
 
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'AblePaine',
-  legalName: 'AblePaine LLC',
-  url: 'https://www.ablepaine.com/',
-  logo: 'https://www.ablepaine.com/assets/mark-color-on-ink-512.png',
-  email: 'contact@ablepaine.com',
-  sameAs: ['https://x.com/AblePaineLLC', 'https://github.com/AblePaine'],
-};
+const orgJsonLd = buildOrganizationJsonLd();
 ---
 
 <!doctype html>
@@ -77,6 +71,7 @@ const orgJsonLd = {
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
 
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+    {jsonLd.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
 
     {enableUmami && <script is:inline defer src={umamiSrc} data-website-id={umamiId} />}
   </head>

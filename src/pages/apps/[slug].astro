@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductHero from '../../components/product/ProductHero.astro';
+import ProductActionPanel from '../../components/product/ProductActionPanel.astro';
+import ProductProofVisual from '../../components/product/ProductProofVisual.astro';
+import IncludedVsRefused from '../../components/product/IncludedVsRefused.astro';
+import RecordsOnlyNotice from '../../components/product/RecordsOnlyNotice.astro';
+import ProductFaq from '../../components/product/ProductFaq.astro';
+import ProductWaitlistSection from '../../components/product/ProductWaitlistSection.astro';
+import { buildProductPageJsonLd } from '../../data/jsonLd';
+import { getProductCanonicalPath, products } from '../../data/products';
+import type { Product } from '../../data/types';
+
+export function getStaticPaths() {
+  return products
+    .filter((product) => product.lane === 'apps')
+    .map((product) => ({
+      params: { slug: product.slug },
+      props: { product },
+    }));
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const canonicalPath = getProductCanonicalPath(product);
+const jsonLd = buildProductPageJsonLd(product);
+---
+
+<BaseLayout
+  title={`${product.name} — Buy-Once Offline Application | AblePaine`}
+  description={`${product.tagline} ${product.dataOwnershipNote}`}
+  canonicalPath={canonicalPath}
+  lane={product.skin}
+  jsonLd={jsonLd}
+>
+  <ProductHero product={product} />
+  <ProductActionPanel product={product} />
+  <ProductProofVisual product={product} />
+  <IncludedVsRefused product={product} />
+  <RecordsOnlyNotice product={product} />
+  <ProductFaq product={product} />
+  <ProductWaitlistSection product={product} />
+</BaseLayout>

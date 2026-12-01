@@ -1,0 +1,116 @@
+---
+import type { Product } from '../../data/types';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<section class="compare-section" data-lane={product.skin} aria-labelledby="included-refused-heading">
+  <div class="container">
+    <p class="kicker compare-kicker">CLEAR BOUNDARIES</p>
+    <h2 id="included-refused-heading" class="section-title compare-title">
+      What&rsquo;s included &mdash; and what we refuse to add
+    </h2>
+
+    <div class="plates-grid">
+      <div class="boundary-plate plate-included">
+        <p class="plate-label mono">INCLUDED IN {product.name.toUpperCase()}</p>
+        <h3>What&rsquo;s Included</h3>
+        <ul class="plate-list">
+          {product.included.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="boundary-plate plate-refused">
+        <p class="plate-label mono">PERMANENTLY EXCLUDED</p>
+        <h3>What We Refuse to Add</h3>
+        <ul class="plate-list">
+          {product.refuseToAdd.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare-section {
+    background-color: var(--skin-bg);
+    color: var(--skin-text);
+    padding-block: var(--space-8);
+    border-top: 1px solid var(--skin-border);
+  }
+
+  .compare-kicker {
+    color: var(--skin-accent-secondary);
+  }
+
+  .compare-title {
+    color: var(--skin-heading);
+    margin-bottom: var(--space-5);
+  }
+
+  .plates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .boundary-plate {
+    background: var(--skin-surface);
+    border: 1px solid var(--skin-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-card);
+  }
+
+  .plate-included {
+    border-top: 4px solid var(--skin-accent-secondary);
+  }
+
+  .plate-refused {
+    border-top: 4px solid var(--skin-accent);
+  }
+
+  .plate-label {
+    margin: 0;
+    font-size: var(--text-xs);
+    letter-spacing: 0.09em;
+    color: var(--skin-muted);
+  }
+
+  .boundary-plate h3 {
+    margin: 0;
+    font-size: var(--text-xl);
+    color: var(--skin-heading);
+  }
+
+  .plate-list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: 0.95rem;
+    color: var(--skin-text);
+  }
+
+  .plate-list li::marker {
+    color: var(--skin-accent);
+  }
+
+  @media (max-width: 760px) {
+    .plates-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .boundary-plate {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+</style>

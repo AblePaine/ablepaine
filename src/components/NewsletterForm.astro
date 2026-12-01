@@ -1,6 +1,11 @@
 ---
-import { newsletterConfig } from '../data/newsletter';
+import { newsletterConfig, type NewsletterSegmentKey } from '../data/newsletter';
 
+interface Props {
+  defaultSegment?: NewsletterSegmentKey;
+}
+
+const { defaultSegment } = Astro.props;
 const { formId, actionUrl, segments } = newsletterConfig;
 ---
 
@@ -18,6 +23,9 @@ const { formId, actionUrl, segments } = newsletterConfig;
         {
           segments.map((segment) => {
             const inputId = `newsletter-seg-${segment.key}`;
+            const isChecked = defaultSegment
+              ? segment.key === defaultSegment
+              : segment.defaultChecked;
             const tagAttrs =
               segment.kitTagId !== null
                 ? { name: 'tags[]', value: segment.kitTagId }
@@ -27,7 +35,7 @@ const { formId, actionUrl, segments } = newsletterConfig;
                 <input
                   id={inputId}
                   type="checkbox"
-                  checked={segment.defaultChecked}
+                  checked={isChecked}
                   data-kit-segment={segment.key}
                   {...tagAttrs}
                 />
@@ -140,7 +148,7 @@ const { formId, actionUrl, segments } = newsletterConfig;
     font-size: var(--text-xs);
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ap-ink);
+    color: var(--skin-heading);
     margin-bottom: var(--space-3);
     padding: 0;
   }
@@ -156,20 +164,20 @@ const { formId, actionUrl, segments } = newsletterConfig;
     align-items: flex-start;
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
-    background: var(--ap-surface);
-    border: 1px solid var(--ap-border-strong);
+    background: var(--skin-surface);
+    border: 1px solid var(--skin-border);
     border-radius: var(--radius-md);
     cursor: pointer;
     transition: border-color 140ms ease, background-color 140ms ease;
   }
 
   .segment-option:hover {
-    border-color: var(--ap-copper);
+    border-color: var(--skin-accent-secondary);
   }
 
   .segment-option:has(input:checked) {
-    border-color: var(--ap-ink);
-    background: rgba(184, 115, 51, 0.08);
+    border-color: var(--skin-accent);
+    background: var(--skin-chip-bg);
   }
 
   .segment-option input[type='checkbox'] {
@@ -190,13 +198,13 @@ const { formId, actionUrl, segments } = newsletterConfig;
   .segment-label {
     font-weight: 700;
     font-size: var(--text-sm);
-    color: var(--ap-ink);
+    color: var(--skin-heading);
     line-height: 1.3;
   }
 
   .segment-desc {
     font-size: var(--text-xs);
-    color: var(--ap-muted);
+    color: var(--skin-muted);
     line-height: 1.4;
   }
 
@@ -212,11 +220,11 @@ const { formId, actionUrl, segments } = newsletterConfig;
     min-width: 0;
     height: 2.85rem;
     padding: 0 var(--space-4);
-    border: 1px solid var(--ap-border-strong);
+    border: 1px solid var(--skin-border);
     border-radius: var(--radius-md);
     font: inherit;
-    background: var(--ap-surface);
-    color: var(--ap-charcoal);
+    background: var(--skin-surface);
+    color: var(--skin-text);
   }
 
   .email-row button {
@@ -231,8 +239,12 @@ const { formId, actionUrl, segments } = newsletterConfig;
   .newsletter-promise {
     margin: 0;
     font-size: var(--text-xs);
-    color: var(--ap-muted);
+    color: var(--skin-muted);
     line-height: 1.5;
+  }
+
+  .newsletter-promise a {
+    color: var(--skin-link);
   }
 
   .newsletter-msg {

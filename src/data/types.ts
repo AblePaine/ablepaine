@@ -16,6 +16,8 @@ export type PlatformOs = 'linux' | 'windows' | 'macos';
 
 export type PlatformStatus = 'shipping' | 'in_progress' | 'planned';
 
+export type ProductKitSegmentKey = 'finance_business' | 'ranch_rural' | 'indie_games';
+
 export interface PlatformTarget {
   os: PlatformOs;
   status: PlatformStatus;
@@ -27,6 +29,29 @@ export interface DownloadSpec {
   filename: string;
   url: `https://downloads.ablepaine.com/${string}`;
   sha256: string;
+}
+
+export interface ReleaseDownload {
+  os: string;
+  filename: string;
+  sha256: string | null;
+}
+
+export interface ProductRelease {
+  version: string | null;
+  downloadBaseUrl: `https://downloads.ablepaine.com/${string}` | null;
+  downloads: readonly ReleaseDownload[];
+}
+
+export interface ProductFaq {
+  question: string;
+  answer: string;
+}
+
+export interface ProductScreenshot {
+  src: string;
+  alt: string;
+  caption?: string;
 }
 
 export interface PricingSpec {
@@ -50,7 +75,19 @@ export interface Suite {
   isSuiteUpsell: boolean;
 }
 
-export interface Product {
+export interface ProductDetailFields {
+  dataOwnershipNote: string;
+  included: readonly string[];
+  refuseToAdd: readonly string[];
+  faqs: readonly ProductFaq[];
+  recordsOnlyNotice?: string;
+  kitSegmentKey: ProductKitSegmentKey;
+  release: ProductRelease;
+  steamUrl?: string | null;
+  screenshot?: ProductScreenshot | null;
+}
+
+export interface Product extends ProductDetailFields {
   slug: string;
   name: string;
   lane: ProductLane;
