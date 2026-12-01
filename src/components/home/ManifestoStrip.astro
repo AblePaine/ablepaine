@@ -1,0 +1,102 @@
+---
+const principles = [
+  {
+    code: '01',
+    title: 'Buy once',
+    body: 'One fair price, paid one time. Your license does not expire when a credit card rolls over.',
+  },
+  {
+    code: '02',
+    title: 'Offline-first',
+    body: 'Open local files on your own drive. Works in a barn, on a flight, or air-gapped with zero telemetry.',
+  },
+  {
+    code: '03',
+    title: 'No accounts',
+    body: 'No login wall, no cloud middleman, and no password to leak. Download, verify, and run.',
+  },
+  {
+    code: '04',
+    title: 'v1.x free forever',
+    body: 'Every bug fix and point release inside v1.x is included. Optional future major versions never nag or break v1.x.',
+  },
+];
+---
+
+<section class="section manifesto-strip" aria-labelledby="manifesto-strip-heading">
+  <div class="container">
+    <div class="strip-head">
+      <div>
+        <p class="kicker">How We Build &amp; Version</p>
+        <h2 id="manifesto-strip-heading" class="section-title">Software that respects the buyer</h2>
+      </div>
+      <a class="btn btn-ghost" href="/manifesto">Read the Manifesto &rarr;</a>
+    </div>
+
+    <div class="principles-grid">
+      {
+        principles.map((item) => (
+          <article class="principle-card">
+            <span class="principle-code mono">{item.code}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto-strip {
+    background: var(--ap-surface);
+    border-bottom: var(--border-thin);
+  }
+
+  .strip-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .strip-head .section-title {
+    margin-bottom: 0;
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .principle-card {
+    padding: var(--space-5);
+    background: var(--ap-paper);
+    border: 1px solid var(--ap-border);
+    border-top: 3px solid var(--ap-ink);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .principle-code {
+    font-size: var(--text-xs);
+    color: var(--ap-copper);
+    letter-spacing: 0.1em;
+  }
+
+  .principle-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: 0;
+  }
+
+  .principle-card p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ap-muted);
+  }
+</style>

@@ -64,6 +64,7 @@ export interface Product {
   tagline: string;
   summary: string;
   highlights: readonly string[];
+  refusesToAdd?: string;
   platforms: readonly PlatformTarget[];
   pricing: PricingSpec | null;
   checkout: CheckoutSpec | null;
@@ -73,6 +74,7 @@ export interface Product {
 export interface WebEngine {
   slug: string;
   name: string;
+  category: string;
   url: `https://${string}`;
   domain: string;
   skin: 'copper-works';

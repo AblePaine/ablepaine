@@ -1,20 +1,64 @@
 ---
-// Preserves the existing Kit umbrella launch-list capture rail.
-const kitFormId = '10079829';
+import { newsletterConfig } from '../data/newsletter';
+
+const { formId, actionUrl, segments } = newsletterConfig;
 ---
 
-<div class="newsletter-wrap" data-kit-form-id={kitFormId}>
-  <form class="newsletter-form" id="ablepaine-newsletter-form" novalidate>
-    <label for="newsletter-email" class="sr-only">Email address</label>
-    <input
-      id="newsletter-email"
-      name="email_address"
-      type="email"
-      autocomplete="email"
-      placeholder="you@example.com"
-      required
-    />
-    <button type="submit" class="btn btn-primary">Subscribe</button>
+<div class="newsletter-wrap" data-kit-form-id={formId}>
+  <form
+    class="newsletter-form"
+    id="ablepaine-newsletter-form"
+    action={actionUrl}
+    method="post"
+    novalidate
+  >
+    <fieldset class="segment-fieldset">
+      <legend class="segment-legend mono">Pick what you want launch news for</legend>
+      <div class="segment-grid">
+        {
+          segments.map((segment) => {
+            const inputId = `newsletter-seg-${segment.key}`;
+            const tagAttrs =
+              segment.kitTagId !== null
+                ? { name: 'tags[]', value: segment.kitTagId }
+                : {};
+            return (
+              <label class="segment-option" for={inputId}>
+                <input
+                  id={inputId}
+                  type="checkbox"
+                  checked={segment.defaultChecked}
+                  data-kit-segment={segment.key}
+                  {...tagAttrs}
+                />
+                <span class="segment-text">
+                  <span class="segment-label">{segment.label}</span>
+                  <span class="segment-desc">{segment.description}</span>
+                </span>
+              </label>
+            );
+          })
+        }
+      </div>
+    </fieldset>
+
+    <div class="email-row">
+      <label for="newsletter-email" class="sr-only">Email address</label>
+      <input
+        id="newsletter-email"
+        name="email_address"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        required
+      />
+      <button type="submit" class="btn btn-primary">Get Launch News</button>
+    </div>
+
+    <p class="newsletter-promise">
+      Low-frequency launch notes only &mdash; a short email when a build ships, never weekly
+      filler. Unsubscribe in one click. Read our <a href="/privacy">Privacy Policy</a>.
+    </p>
     <p class="newsletter-msg" role="status" aria-live="polite"></p>
   </form>
 </div>
@@ -25,7 +69,7 @@ const kitFormId = '10079829';
     const form = document.getElementById('ablepaine-newsletter-form');
     if (!wrap || !form) return;
 
-    const formId = wrap.getAttribute('data-kit-form-id');
+    const actionUrl = form.getAttribute('action');
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     form.addEventListener('submit', async (event) => {
@@ -33,7 +77,7 @@ const kitFormId = '10079829';
       const input = form.querySelector('input[type="email"]');
       const button = form.querySelector('button[type="submit"]');
       const msg = form.querySelector('.newsletter-msg');
-      if (!input || !button || !msg || !formId) return;
+      if (!input || !button || !msg || !actionUrl) return;
 
       const address = input.value.trim();
       msg.textContent = '';
@@ -42,21 +86,32 @@ const kitFormId = '10079829';
       if (!emailRe.test(address)) {
         msg.textContent = "That email address doesn't look right — please check it and try again.";
         msg.classList.add('err');
+        input.focus();
         return;
       }
+
+      const params = new URLSearchParams();
+      params.append('email_address', address);
+
+      const tagCheckboxes = form.querySelectorAll('input[type="checkbox"][name="tags[]"]:checked');
+      tagCheckboxes.forEach((checkbox) => {
+        if (checkbox instanceof HTMLInputElement && checkbox.value.trim()) {
+          params.append('tags[]', checkbox.value.trim());
+        }
+      });
 
       button.disabled = true;
       input.disabled = true;
 
       try {
-        await fetch(`https://app.kit.com/forms/${formId}/subscriptions`, {
+        await fetch(actionUrl, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams({ email_address: address }).toString(),
+          body: params.toString(),
         });
         wrap.innerHTML =
-          '<p class="newsletter-done" role="status">You\u2019re on the list — welcome aboard.</p>';
+          '<p class="newsletter-done" role="status">You\u2019re on the list \u2014 we\u2019ll write when builds ship.</p>';
       } catch {
         button.disabled = false;
         input.disabled = false;
@@ -70,14 +125,92 @@ const kitFormId = '10079829';
 <style>
   .newsletter-form {
     display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 44rem;
+  }
+
+  .segment-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .segment-legend {
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ap-ink);
+    margin-bottom: var(--space-3);
+    padding: 0;
+  }
+
+  .segment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-3);
+  }
+
+  .segment-option {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+
+  .segment-option:hover {
+    border-color: var(--ap-copper);
+  }
+
+  .segment-option:has(input:checked) {
+    border-color: var(--ap-ink);
+    background: rgba(184, 115, 51, 0.08);
+  }
+
+  .segment-option input[type='checkbox'] {
+    margin-top: 0.2rem;
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--ap-rust);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .segment-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .segment-label {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--ap-ink);
+    line-height: 1.3;
+  }
+
+  .segment-desc {
+    font-size: var(--text-xs);
+    color: var(--ap-muted);
+    line-height: 1.4;
+  }
+
+  .email-row {
+    display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     max-width: 34rem;
   }
 
-  .newsletter-form input[type='email'] {
+  .email-row input[type='email'] {
     flex: 1 1 16rem;
-    height: 2.75rem;
+    min-width: 0;
+    height: 2.85rem;
     padding: 0 var(--space-4);
     border: 1px solid var(--ap-border-strong);
     border-radius: var(--radius-md);
@@ -86,19 +219,29 @@ const kitFormId = '10079829';
     color: var(--ap-charcoal);
   }
 
-  .newsletter-form button {
-    height: 2.75rem;
+  .email-row button {
+    height: 2.85rem;
   }
 
-  .newsletter-form button:disabled {
+  .email-row button:disabled {
     opacity: 0.65;
     cursor: not-allowed;
   }
 
+  .newsletter-promise {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--ap-muted);
+    line-height: 1.5;
+  }
+
   .newsletter-msg {
-    flex-basis: 100%;
-    margin: var(--space-2) 0 0;
+    margin: 0;
     font-size: var(--text-sm);
+  }
+
+  .newsletter-msg:empty {
+    display: none;
   }
 
   .newsletter-msg.err {
@@ -108,6 +251,10 @@ const kitFormId = '10079829';
 
   .newsletter-done {
     margin: 0;
+    padding: var(--space-4);
+    background: rgba(44, 94, 46, 0.08);
+    border: 1px solid var(--ap-success);
+    border-radius: var(--radius-md);
     font-weight: 600;
     color: var(--ap-success);
   }

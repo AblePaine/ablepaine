@@ -4,6 +4,7 @@ export const engines: readonly WebEngine[] = [
   {
     slug: 'doughmatrix',
     name: 'DoughMatrix',
+    category: 'Baking Calculators',
     url: 'https://doughmatrix.com',
     domain: 'doughmatrix.com',
     skin: 'copper-works',
@@ -14,26 +15,29 @@ export const engines: readonly WebEngine[] = [
   {
     slug: 'microradicle',
     name: 'MicroRadicle',
+    category: 'Farm Calculators & Field Guide',
     url: 'https://microradicle.com',
     domain: 'microradicle.com',
     skin: 'copper-works',
-    tagline: 'Small-farm planning benches and seed catalog.',
+    tagline: 'Small-farm planning calculators and seed catalog.',
     summary:
       'Crop planning, feed rations, greenhouse calculators, and a searchable 3,000-variety seed explorer.',
   },
   {
     slug: 'saponis',
     name: 'Saponis',
+    category: 'Soap & Candle Calculators',
     url: 'https://saponis.app',
     domain: 'saponis.app',
     skin: 'copper-works',
-    tagline: 'Formulation and costing benches for soap and candle makers.',
+    tagline: 'Formulation and costing calculators for soap and candle makers.',
     summary:
       'Calculate batch weights, fragrance loads, and true cost per bar or per jar before setting your price.',
   },
   {
     slug: 'weekend-atlas',
     name: 'Weekend Atlas',
+    category: 'Trip Calculators & Planner',
     url: 'https://myweekendatlas.com',
     domain: 'myweekendatlas.com',
     skin: 'copper-works',

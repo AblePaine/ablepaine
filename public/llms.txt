@@ -1,30 +1,37 @@
 # AblePaine
 
-> AblePaine (AblePaine LLC) is an independent software and game studio building buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry.
+> AblePaine (AblePaine LLC) is an independent anti-subscription software and game studio building buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry.
 
-## Desktop Apps & Indie Games (Coming Soon)
+## Lane A — Desktop Apps (Coming Soon)
 
-- **PlotMyCash** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with CSV/OFX/QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day refund.
-- **HerdRow** (In Development — Herd & Land Family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced.
-- **Breaker's Reach** (In Active Development): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. Offline-capable with P2P and LAN multiplayer; zero microtransactions, zero live-service servers.
-- **The Last Dynamo** (In Pre-Production): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier.
+- **PlotMyCash** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund.
+- **HerdRow** (In Development — Herd & Land family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced.
 
-## Free Web Tools (Live, No Account)
+## Lane B — Indie Games (Coming Soon)
 
-- [DoughMatrix](https://doughmatrix.com) — Baker's calculation benches for dough hydration, batch scaling, bake scheduling, and recipe costing.
-- [MicroRadicle](https://microradicle.com) — Farm planning calculators, greenhouse math, feed rations, and a seed variety explorer.
-- [Saponis](https://saponis.app) — Costing and formulation benches for soap and candle makers.
-- [Weekend Atlas](https://myweekendatlas.com) — Trip and weekend route planning tools in the browser.
+- **Breaker's Reach** (In Active Development): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. Offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers.
+- **The Last Dynamo** (In Pre-Production): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier. No release date announced.
 
-## Principles
+## Lane C — Free Web Tools (Live, No Account)
 
-- Buy once: one price, one time; no subscription rent.
-- Offline-first: desktop software runs locally on your machine with files you own.
-- No accounts, no telemetry, no third-party ad or tracking scripts.
+- [DoughMatrix](https://doughmatrix.com) — Baking calculators for dough hydration, batch scaling, bake scheduling, and recipe costing.
+- [MicroRadicle](https://microradicle.com) — Small-farm planning calculators, greenhouse math, feed rations, and a 3,000-variety seed explorer.
+- [Saponis](https://saponis.app) — Formulation and costing calculators for soap and candle makers.
+- [Weekend Atlas](https://myweekendatlas.com) — Practical weekend trip, route, and stop-budget planner in the browser.
 
-## Contact & Links
+## Studio Policies & Commitments
 
-- Website: https://www.ablepaine.com
+- **Buy Once & Fair Versioning:** One-time purchase with `v1.x` bug fixes and point updates free forever. Optional `v2.0+` upgrades never break, nag, or expire `v1.x`.
+- **30-Day No-Questions-Asked Refund Policy:** Full refund within 30 calendar days on direct purchases by emailing `contact@ablepaine.com` with receipt/order ID. Direct checkout, taxes, and receipts are handled by AblePaine's Merchant of Record.
+- **Records-Only Software Boundary:** AblePaine desktop apps and calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
+- **Privacy & Offline-First:** Open local files (SQLite, CSV, JSON, PDF, HTML), zero product telemetry, zero forced accounts, self-hosted website fonts, and no third-party ad/tracker scripts.
+
+## Pages & Contact
+
+- Home: https://www.ablepaine.com/
+- Manifesto: https://www.ablepaine.com/manifesto
+- Support & Install Verification: https://www.ablepaine.com/support
+- Terms & Refund Policy: https://www.ablepaine.com/terms
 - Privacy Policy: https://www.ablepaine.com/privacy
 - Email: contact@ablepaine.com
 - X: https://x.com/AblePaineLLC

@@ -1,0 +1,56 @@
+---
+import CatalogCard from '../CatalogCard.astro';
+import { products } from '../../data/products';
+
+const gameProducts = products
+  .filter((product) => product.lane === 'games')
+  .sort((a, b) => a.featuredOrder - b.featuredOrder);
+---
+
+<section id="games" class="section games-lane" data-lane="neon-circuit" aria-labelledby="games-heading">
+  <div class="container">
+    <p class="kicker games-kicker">Lane 02 // Indie Games</p>
+    <h2 id="games-heading" class="section-title games-title">Complete games, zero live-service strings</h2>
+    <p class="section-lede games-lede">
+      Offline-capable desktop games built to play solo or with friends over direct P2P and LAN
+      &mdash; no cash shops, no always-online servers, and no account gates.
+    </p>
+
+    <div class="games-grid">
+      {gameProducts.map((product) => <CatalogCard product={product} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .games-lane {
+    background-color: var(--skin-bg);
+    color: var(--skin-text);
+    border-top: 3px solid var(--skin-rule);
+    border-bottom: 3px solid var(--skin-accent);
+  }
+
+  .games-kicker {
+    color: var(--skin-accent);
+  }
+
+  .games-title {
+    color: var(--skin-heading);
+  }
+
+  .games-lede {
+    color: var(--skin-muted);
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 420px) {
+    .games-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

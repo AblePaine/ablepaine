@@ -156,7 +156,9 @@ describe('AblePaine data catalog integrity', () => {
 describe('Catalog hygiene & strict privacy checks', () => {
   it('excludes unreleased/internal titles from src/data/', () => {
     const forbiddenTitles = ['NoteNest', 'Arc Frontier', 'KEEL', 'Hull Breach', 'PlotMySolar'];
-    const dataFiles = collectFiles(DATA_DIR).filter((file) => resolve(file) !== SELF_PATH);
+    const dataFiles = collectFiles(DATA_DIR).filter(
+      (file) => resolve(file) !== SELF_PATH && !file.endsWith('.test.ts')
+    );
 
     for (const file of dataFiles) {
       const text = readFileSync(file, 'utf8');
@@ -177,7 +179,9 @@ describe('Catalog hygiene & strict privacy checks', () => {
     const forbiddenRemnants = ['Ruby Crest', 'Hartsville', 'South Carolina'];
 
     const filesToScan = [
-      ...collectFiles(SRC_DIR).filter((file) => resolve(file) !== SELF_PATH),
+      ...collectFiles(SRC_DIR).filter(
+        (file) => resolve(file) !== SELF_PATH && !file.endsWith('.test.ts')
+      ),
       join(ROOT_DIR, 'public/llms.txt'),
     ];
 

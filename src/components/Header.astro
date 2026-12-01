@@ -1,9 +1,10 @@
 ---
 const navLinks = [
-  { label: 'Catalog', href: '/#catalog' },
-  { label: 'Free Tools', href: '/#web-tools' },
-  { label: 'Newsletter', href: '/#newsletter' },
-  { label: 'Privacy', href: '/privacy' },
+  { label: 'Desktop Apps', href: '/#apps' },
+  { label: 'Indie Games', href: '/#games' },
+  { label: 'Free Tools', href: '/#tools' },
+  { label: 'Manifesto', href: '/manifesto' },
+  { label: 'Support', href: '/support' },
 ];
 ---
 
@@ -11,19 +12,20 @@ const navLinks = [
   <div class="container header-inner">
     <a class="brand-lockup" href="/" aria-label="AblePaine home">
       <img
-        src="/assets/ablepaine-mark-colorway-core-meld.svg"
-        alt=""
-        width="36"
-        height="36"
-        class="brand-mark"
+        src="/assets/logo-site-primary-w600.png"
+        srcset="/assets/logo-site-primary-w600.png 600w, /assets/logo-site-primary-w1200.png 1200w"
+        sizes="(max-width: 640px) 132px, 160px"
+        alt="AblePaine"
+        width="600"
+        height="156"
+        class="brand-logo"
+        decoding="async"
       />
-      <span class="brand-wordmark">
-        Able<span class="brand-wordmark-accent">Paine</span>
-      </span>
     </a>
 
     <nav class="nav-desktop" aria-label="Primary navigation">
-      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      {navLinks.map((link) => <a class="nav-link" href={link.href}>{link.label}</a>)}
+      <a class="btn btn-primary nav-cta" href="/#newsletter">Get Launch News</a>
     </nav>
 
     <button
@@ -47,7 +49,8 @@ const navLinks = [
     hidden
   >
     <div class="container nav-drawer-links">
-      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      {navLinks.map((link) => <a class="drawer-link" href={link.href}>{link.label}</a>)}
+      <a class="btn btn-primary drawer-cta" href="/#newsletter">Get Launch News</a>
     </div>
   </nav>
 </header>
@@ -99,51 +102,44 @@ const navLinks = [
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    min-height: 4.25rem;
+    min-height: 4.5rem;
   }
 
   .brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
-    text-decoration: none;
-    color: var(--ap-ink);
-  }
-
-  .brand-mark {
-    width: 36px;
-    height: 36px;
     flex-shrink: 0;
+    text-decoration: none;
   }
 
-  .brand-wordmark {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.5rem;
-    letter-spacing: -0.01em;
-    line-height: 1;
-    color: var(--ap-ink);
-  }
-
-  .brand-wordmark-accent {
-    color: var(--ap-rust);
+  .brand-logo {
+    height: 2.35rem;
+    width: auto;
+    display: block;
   }
 
   .nav-desktop {
     display: flex;
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-5);
   }
 
-  .nav-desktop a {
+  .nav-link {
     color: var(--ap-charcoal);
     text-decoration: none;
     font-size: var(--text-sm);
     font-weight: 600;
+    white-space: nowrap;
   }
 
-  .nav-desktop a:hover {
+  .nav-link:hover {
     color: var(--ap-rust);
+  }
+
+  .nav-cta {
+    padding: 0.5rem 0.95rem;
+    font-size: var(--text-sm);
+    white-space: nowrap;
   }
 
   .nav-toggle {
@@ -158,6 +154,7 @@ const navLinks = [
     border: 1px solid var(--ap-border-strong);
     border-radius: var(--radius-sm);
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .nav-toggle-bar {
@@ -172,33 +169,45 @@ const navLinks = [
     background: var(--ap-paper);
     border-top: var(--border-thin);
     border-bottom: 2px solid var(--ap-ink);
-    padding-block: var(--space-4);
+    padding-block: var(--space-4) var(--space-5);
   }
 
   .nav-drawer-links {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
-  .nav-drawer-links a {
+  .drawer-link {
     color: var(--ap-ink);
     text-decoration: none;
     font-weight: 600;
-    padding-block: var(--space-1);
+    padding-block: var(--space-2);
+    border-bottom: 1px solid var(--ap-border);
   }
 
-  .nav-drawer-links a:hover {
+  .drawer-link:hover {
     color: var(--ap-rust);
   }
 
-  @media (max-width: 680px) {
+  .drawer-cta {
+    margin-top: var(--space-2);
+    align-self: flex-start;
+  }
+
+  @media (max-width: 900px) {
     .nav-desktop {
       display: none;
     }
 
     .nav-toggle {
       display: inline-flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .brand-logo {
+      height: 2rem;
     }
   }
 </style>

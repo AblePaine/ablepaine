@@ -1,0 +1,318 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    question: 'How do buy-once updates work without an AblePaine account?',
+    answer:
+      'Every direct release is hosted at downloads.ablepaine.com alongside its release notes and SHA-256 checksums. You use your purchase receipt link to grab v1.x point updates whenever you want — no studio login, no updater daemon, and no subscription portal.',
+  },
+  {
+    question: 'Does offline license verification ever phone home?',
+    answer:
+      'No. AblePaine desktop apps verify locally on your machine and never phone home to a license server. Your software runs the same way on an air-gapped desktop, a barn laptop, or an airplane as it does at home.',
+  },
+  {
+    question: 'How do local backups and moving to a new computer work?',
+    answer:
+      'Your work lives in ordinary local files (SQLite, CSV, JSON, PDF, or HTML) in folders you choose. Back them up with your external drive, Time Machine, Borg, or whatever backup routine you already trust, and copy those files directly to your new machine.',
+  },
+  {
+    question: 'How does the 30-day no-questions-asked refund policy work?',
+    answer:
+      'If a direct purchase from AblePaine isn’t the right fit for any reason within 30 calendar days, email contact@ablepaine.com with your receipt or order ID. We issue a full refund — no survey, no retention pitch, and no runaround.',
+  },
+];
+
+const checksumCommands = [
+  {
+    os: 'Windows (PowerShell)',
+    command: 'Get-FileHash .\\AblePaine-Installer.exe -Algorithm SHA256',
+  },
+  {
+    os: 'Linux (Terminal)',
+    command: 'sha256sum ./AblePaine-Installer.AppImage',
+  },
+  {
+    os: 'macOS (Terminal)',
+    command: 'shasum -a 256 ./AblePaine-Installer.dmg',
+  },
+];
+---
+
+<BaseLayout
+  title="Support & Install Verification — AblePaine"
+  description="Self-serve FAQs, async email support, Windows SmartScreen and macOS Gatekeeper walkthroughs, and SHA-256 checksum verification commands for AblePaine installers."
+  canonicalPath="/support"
+  lane="core-meld"
+>
+  <article class="section">
+    <div class="container-narrow doc-shell">
+      <p class="kicker">Support &amp; Trust</p>
+      <h1>Straight answers, zero hoops.</h1>
+      <p class="doc-lede">
+        Clear self-serve guides for installing, verifying, updating, and backing up AblePaine
+        software &mdash; backed by direct human email when you need help.
+      </p>
+
+      <aside class="expectation-box" aria-label="How AblePaine support works">
+        <p class="expectation-tag mono">SUPPORT BOUNDARY</p>
+        <h2>Self-serve guides + async email only</h2>
+        <p>
+          Need a hand, a lost download link, or a refund? Write to{' '}
+          <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>. We run{' '}
+          <strong>zero live chat, zero phone trees, and zero chatbots</strong> &mdash; every
+          message goes to a real human asynchronously.
+        </p>
+      </aside>
+
+      <section class="support-section" aria-labelledby="faq-heading">
+        <p class="kicker">Common Questions</p>
+        <h2 id="faq-heading">Updates, offline licenses, backups &amp; refunds</h2>
+
+        <div class="faq-list">
+          {
+            faqs.map((item) => (
+              <details class="faq-item">
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="support-section" aria-labelledby="install-trust-heading">
+        <p class="kicker">Install Trust &amp; Verification</p>
+        <h2 id="install-trust-heading">OS installer warnings &amp; SHA-256 checksums</h2>
+        <p>
+          Independent desktop installers sometimes trigger operating-system warning dialogs before
+          new code-signing certificates or Apple notarization reputation finish building up. That
+          warning means your OS hasn&rsquo;t seen many downloads of the binary yet &mdash; not
+          that the file is unsafe. Before running any installer, we encourage you to verify its
+          SHA-256 checksum against the published <code>SHA256SUMS.txt</code> on{' '}
+          <code>downloads.ablepaine.com</code>.
+        </p>
+
+        <div class="os-guides">
+          <div class="os-card">
+            <h3>Windows SmartScreen</h3>
+            <ol>
+              <li>Verify the installer&rsquo;s SHA-256 hash using PowerShell below.</li>
+              <li>
+                If Windows Defender SmartScreen displays <em>Windows protected your PC</em>, click{' '}
+                <strong>More info</strong>.
+              </li>
+              <li>
+                Confirm the file name matches the build you downloaded, then click{' '}
+                <strong>Run anyway</strong>.
+              </li>
+            </ol>
+          </div>
+
+          <div class="os-card">
+            <h3>macOS Gatekeeper</h3>
+            <ol>
+              <li>
+                Once a macOS build ships, verify the <code>.dmg</code> checksum with Terminal
+                below.
+              </li>
+              <li>
+                If macOS blocks the first launch, open{' '}
+                <strong>System Settings &rarr; Privacy &amp; Security</strong>.
+              </li>
+              <li>
+                Scroll to the <strong>Security</strong> section and click{' '}
+                <strong>Open Anyway</strong>.
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="checksum-heading">SHA-256 verification commands</h3>
+        <p class="checksum-note">
+          Run the command for your operating system and confirm the printed hash matches the
+          matching line in <code>SHA256SUMS.txt</code> character-for-character:
+        </p>
+
+        <div class="spec-commands">
+          {
+            checksumCommands.map((item) => (
+              <div class="cmd-plate">
+                <div class="cmd-header mono">{item.os}</div>
+                <pre class="cmd-code"><code>{item.command}</code></pre>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="mailto:contact@ablepaine.com">Email contact@ablepaine.com</a>
+        <a class="btn btn-ghost" href="/terms">Terms &amp; Refund Policy</a>
+        <a class="btn btn-ghost" href="/manifesto">Studio Manifesto</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .doc-shell h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .doc-lede {
+    font-size: var(--text-lg);
+    color: var(--ap-muted);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-thin);
+  }
+
+  .expectation-box {
+    background: var(--ap-surface);
+    border: var(--border-plate);
+    border-top: 4px solid var(--ap-rust);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-10);
+  }
+
+  .expectation-tag {
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--ap-rust);
+    margin-bottom: var(--space-2);
+  }
+
+  .expectation-box h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .expectation-box p:last-child {
+    margin: 0;
+  }
+
+  .support-section {
+    margin-bottom: var(--space-10);
+  }
+
+  .support-section h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .faq-item {
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .faq-item[open] {
+    border-color: var(--ap-ink);
+  }
+
+  .faq-item summary {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--ap-ink);
+    cursor: pointer;
+    list-style-position: outside;
+  }
+
+  .faq-item p {
+    margin: var(--space-3) 0 0;
+    color: var(--ap-charcoal);
+    font-size: 0.95rem;
+  }
+
+  .os-guides {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-4);
+    margin-block: var(--space-6);
+  }
+
+  .os-card {
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border);
+    border-top: 3px solid var(--ap-copper);
+    border-radius: var(--radius-md);
+    padding: var(--space-5);
+  }
+
+  .os-card h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-3);
+  }
+
+  .os-card ol {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .checksum-heading {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .checksum-note {
+    font-size: var(--text-sm);
+    color: var(--ap-muted);
+    margin-bottom: var(--space-4);
+  }
+
+  .spec-commands {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cmd-plate {
+    border: 1px solid var(--ap-ink);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--ap-ink-deep);
+  }
+
+  .cmd-header {
+    padding: 0.45rem var(--space-4);
+    background: var(--ap-ink);
+    color: var(--ap-on-ink);
+    border-bottom: 2px solid var(--ap-copper);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cmd-code {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    color: #f4f6f0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  .doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+    border-top: var(--border-thin);
+  }
+</style>

@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const doctrine = [
+  {
+    code: '01',
+    title: 'Anti-Subscription (Buy Once)',
+    body: 'Most software does not need a monthly rent check to keep running on a computer you already paid for. When you buy an AblePaine desktop app or indie game, you pay once and own that version outright. If you cancel your card or step away for two years, your tools still open.',
+  },
+  {
+    code: '02',
+    title: 'Offline & Local-First',
+    body: 'Your ledgers, records, and saves live on your drive in open, inspectable formats — SQLite, CSV, JSON, PDF, and HTML — never trapped behind an export paywall. Our desktop apps and games include zero telemetry and work cleanly in a barn, on a flight, or completely air-gapped.',
+  },
+  {
+    code: '03',
+    title: 'No Forced Accounts',
+    body: 'You should not need a cloud account, a two-factor app, or a password reset just to open a budget file or log livestock notes on your own laptop. Download the installer, verify its checksum, and run it.',
+  },
+  {
+    code: '04',
+    title: 'Cross-Platform Desktop First',
+    body: 'We build native desktop software for the machines people actually work on. Linux and Windows ship Day 1 on our desktop apps, with macOS builds following once tested properly — we never fake a platform badge or promise a date before a build is ready.',
+  },
+];
+
+const versionRows = [
+  {
+    aspect: 'Cost after purchase',
+    v1: '$0 forever — included with your one-time purchase',
+    v2: 'Optional paid upgrade or optional add-on pack',
+  },
+  {
+    aspect: 'Bug fixes & OS point updates',
+    v1: 'Included across all v1.x point releases',
+    v2: 'Included across all v2.x point releases if you choose to upgrade',
+  },
+  {
+    aspect: 'Does v1.x keep working?',
+    v1: 'Yes — your v1.x install never expires or locks out',
+    v2: 'v2.0+ never breaks, disables, or nags your v1.x copy',
+  },
+  {
+    aspect: 'Your local files & exports',
+    v1: 'Open SQLite, CSV, JSON, PDF, and HTML on your drive',
+    v2: 'Upgrading is optional; your existing files always remain yours',
+  },
+  {
+    aspect: 'Account or phone-home required?',
+    v1: 'No — updates download directly from downloads.ablepaine.com',
+    v2: 'No — same offline-first, zero-telemetry guarantee',
+  },
+];
+---
+
+<BaseLayout
+  title="Manifesto — AblePaine"
+  description="The AblePaine Manifesto: buy-once software, offline local-first files, zero forced accounts, cross-platform desktop apps, and our Fair Versioning Policy."
+  canonicalPath="/manifesto"
+  lane="core-meld"
+>
+  <article class="section">
+    <div class="container-narrow doc-shell">
+      <p class="kicker">Studio Manifesto</p>
+      <h1>Software you buy once, run offline, and keep.</h1>
+      <p class="doc-lede">
+        AblePaine builds desktop tools and indie games the way practical tools ought to be sold:
+        clear terms, one price, open files on your own hardware, and zero rent-seeking.
+      </p>
+
+      <section class="doctrine-list" aria-label="Core studio doctrine">
+        {
+          doctrine.map((item) => (
+            <div class="doctrine-card">
+              <span class="doctrine-code mono">PRINCIPLE {item.code}</span>
+              <h2>{item.title}</h2>
+              <p>{item.body}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="policy-block" aria-labelledby="fair-versioning-heading">
+        <p class="kicker">Fair Versioning Policy</p>
+        <h2 id="fair-versioning-heading">v1.x free forever vs. optional v2.0+</h2>
+        <p>
+          Buy-once does not mean abandoned, and it does not mean a hidden upgrade trap. Every
+          minor update and bug fix inside your major version (<code>v1.x</code>) is free forever.
+          If we ever build a major <code>v2.0+</code> rewrite or optional add-on packs down the
+          road, they are strictly optional &mdash; they will never nag, downgrade, break, or
+          expire the <code>v1.x</code> software you already bought.
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Fair Versioning comparison table">
+          <table class="version-table">
+            <thead>
+              <tr>
+                <th scope="col">What you get</th>
+                <th scope="col">v1.x (Your Purchase)</th>
+                <th scope="col">Optional v2.0+ / Add-On Packs</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                versionRows.map((row) => (
+                  <tr>
+                    <th scope="row">{row.aspect}</th>
+                    <td>{row.v1}</td>
+                    <td>{row.v2}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="doc-actions">
+        <a class="btn btn-primary" href="/#newsletter">Get launch news</a>
+        <a class="btn btn-ghost" href="/support">Support &amp; Install Guide</a>
+        <a class="btn btn-ghost" href="/terms">Terms &amp; 30-Day Refunds</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .doc-shell h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .doc-lede {
+    font-size: var(--text-lg);
+    color: var(--ap-muted);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-thin);
+  }
+
+  .doctrine-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-10);
+  }
+
+  .doctrine-card {
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border);
+    border-left: 4px solid var(--ap-copper);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .doctrine-code {
+    display: inline-block;
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--ap-copper);
+    margin-bottom: var(--space-2);
+  }
+
+  .doctrine-card h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .doctrine-card p {
+    margin: 0;
+    color: var(--ap-charcoal);
+  }
+
+  .policy-block {
+    margin-bottom: var(--space-10);
+  }
+
+  .policy-block h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .policy-block p {
+    color: var(--ap-charcoal);
+    margin-bottom: var(--space-5);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: var(--border-plate);
+    border-top: 4px solid var(--ap-copper);
+    border-radius: var(--radius-md);
+    background: var(--ap-surface);
+  }
+
+  .version-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+
+  .version-table thead {
+    background: var(--ap-ink);
+    color: var(--ap-on-ink);
+  }
+
+  .version-table th,
+  .version-table td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--ap-border);
+    vertical-align: top;
+  }
+
+  .version-table thead th {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 0;
+  }
+
+  .version-table tbody th {
+    font-weight: 700;
+    color: var(--ap-ink);
+    background: var(--ap-paper);
+    min-width: 10rem;
+  }
+
+  .version-table tbody tr:last-child th,
+  .version-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-6);
+    border-top: var(--border-thin);
+  }
+</style>

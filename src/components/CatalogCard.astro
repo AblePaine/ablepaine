@@ -9,6 +9,13 @@ interface Props {
 const { product } = Astro.props;
 const suite = getSuiteById(product.suiteId);
 const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
+
+const familyLine =
+  product.suiteId === 'plotmy-ledger'
+    ? 'Part of the PlotMy Ledger Family'
+    : product.suiteId === 'herd-and-land'
+      ? 'Part of the Herd & Land family'
+      : suite?.name ?? null;
 ---
 
 <article
@@ -18,14 +25,34 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
 >
   <div class="card-top">
     <span class="lane-badge">{product.badge}</span>
-    {suite && <span class="card-family mono">{suite.name}</span>}
+    {familyLine && <span class="card-family mono">{familyLine}</span>}
   </div>
 
   {
     isTypographicSpec && (
-      <div class="spec-plate-strip mono" aria-label="Pre-production specification card">
-        <span>SPEC SHEET // PRE-PRODUCTION</span>
-        <span>GRID TACTICS · FRONTIER RIM</span>
+      <div class="spec-plate-box mono" aria-label="Pre-production specification card">
+        <div class="spec-plate-head">
+          <span>SPEC SHEET // IN PRE-PRODUCTION</span>
+          <span>NO ARTWORK FINALIZED</span>
+        </div>
+        <dl class="spec-plate-rows">
+          <div>
+            <dt>Genre</dt>
+            <dd>Turn-based grid tactics</dd>
+          </div>
+          <div>
+            <dt>Setting</dt>
+            <dd>Tesla-punk space-western rim</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>Early design &amp; prototyping</dd>
+          </div>
+          <div>
+            <dt>Release</dt>
+            <dd>Unannounced</dd>
+          </div>
+        </dl>
       </div>
     )
   }
@@ -37,6 +64,14 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
   <ul class="card-highlights">
     {product.highlights.map((item) => <li>{item}</li>)}
   </ul>
+
+  {
+    product.refusesToAdd && (
+      <p class="card-refusal">
+        <span class="refusal-label mono">What we refuse to add:</span> {product.refusesToAdd}
+      </p>
+    )
+  }
 
   <div class="card-footer">
     {
@@ -68,6 +103,10 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
         </p>
       )
     }
+
+    <a class="card-cta" href="#newsletter">
+      Get launch news <span aria-hidden="true">&rarr;</span>
+    </a>
   </div>
 </article>
 
@@ -94,24 +133,50 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
     border-top-style: solid;
   }
 
-  .spec-plate-strip {
+  .spec-plate-box {
+    border: 1px dashed var(--skin-border);
+    border-radius: var(--radius-sm);
+    background: rgba(56, 217, 232, 0.05);
+    overflow: hidden;
+  }
+
+  .spec-plate-head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border: 1px dashed var(--skin-border);
-    border-radius: var(--radius-sm);
-    font-size: 0.72rem;
+    padding: 0.45rem 0.7rem;
+    border-bottom: 1px dashed var(--skin-border);
+    font-size: 0.7rem;
     letter-spacing: 0.08em;
     color: var(--skin-accent);
-    background: rgba(56, 217, 232, 0.05);
+  }
+
+  .spec-plate-rows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 0.85rem;
+    margin: 0;
+    padding: 0.65rem 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  .spec-plate-rows dt {
+    color: var(--skin-muted);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .spec-plate-rows dd {
+    margin: 0.1rem 0 0;
+    color: var(--skin-heading);
   }
 
   .card-tagline {
     color: var(--skin-text);
     font-weight: 600;
-    font-size: 0.96rem;
+    font-size: 0.98rem;
   }
 
   .card-summary {
@@ -120,7 +185,7 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
 
   .card-highlights {
     margin: 0;
-    padding-left: 1.1rem;
+    padding-left: 1.15rem;
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
@@ -128,13 +193,31 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
     color: var(--skin-muted);
   }
 
+  .card-refusal {
+    margin: var(--space-1) 0 0;
+    padding: var(--space-3);
+    border-left: 3px solid var(--skin-rule);
+    background: var(--skin-chip-bg);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 0.85rem;
+    color: var(--skin-text);
+  }
+
+  .refusal-label {
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--skin-heading);
+  }
+
   .card-footer {
     margin-top: auto;
-    padding-top: var(--space-3);
+    padding-top: var(--space-4);
     border-top: 1px solid var(--skin-border);
     display: flex;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-3);
   }
 
   .chip-progress {
@@ -144,5 +227,23 @@ const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
   .card-pricing {
     font-size: var(--text-xs);
     color: var(--skin-text);
+  }
+
+  .card-cta {
+    align-self: flex-start;
+    font-weight: 700;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    color: var(--skin-link);
+  }
+
+  .card-cta:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 480px) {
+    .spec-plate-rows {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

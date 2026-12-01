@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Terms & Refund Policy — AblePaine"
+  description="Plain-English license terms, studio-wide 30-day no-questions-asked refund policy, Merchant of Record billing notice, and records-only software boundary for AblePaine LLC."
+  canonicalPath="/terms"
+  lane="core-meld"
+>
+  <article class="section">
+    <div class="container-narrow doc-shell">
+      <p class="kicker">Terms &amp; Refund Policy</p>
+      <h1>Plain-English terms &amp; 30-day refunds</h1>
+      <p class="doc-lede">
+        These terms govern purchases and use of desktop software, games, and web tools published
+        by <strong>AblePaine LLC</strong>. We keep them short, readable, and free of hidden traps.
+      </p>
+
+      <section class="terms-section" aria-labelledby="license-heading">
+        <h2 id="license-heading">1. Perpetual Buy-Once License &amp; Fair Versioning</h2>
+        <p>
+          When you purchase a desktop app or game directly from AblePaine LLC, you receive a
+          non-exclusive, perpetual license to install and use that major version (for example,{' '}
+          <code>v1.x</code>) on your own personal or internal business devices.
+        </p>
+        <ul>
+          <li>
+            <strong>v1.x updates are free forever:</strong> All bug fixes, stability releases, and
+            point updates within your purchased major version are included at no extra cost.
+          </li>
+          <li>
+            <strong>No DRM phone-home:</strong> Our software is built to run offline and does not
+            require an active internet connection or AblePaine account to stay unlocked.
+          </li>
+          <li>
+            <strong>Optional future major versions:</strong> If AblePaine later releases a separate
+            major version (<code>v2.0+</code>) or optional add-on packs, upgrading is completely
+            optional and will never disable, nag, or expire your existing <code>v1.x</code> copy.
+          </li>
+          <li>
+            <strong>No resale or redistribution:</strong> You may back up your installers for your
+            own use, but you may not redistribute, resell, or publicly re-host paid installers or
+            license keys.
+          </li>
+        </ul>
+      </section>
+
+      <section class="terms-section" aria-labelledby="refund-heading">
+        <h2 id="refund-heading">2. 30-Day No-Questions-Asked Refund Policy</h2>
+        <p>
+          Every direct purchase from AblePaine LLC carries a studio-wide{' '}
+          <strong>30-day no-questions-asked refund policy</strong>. If the software does not fit
+          your workflow for any reason within 30 calendar days of your purchase date, email{' '}
+          <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a> with your order ID or
+          receipt email and we will process a full refund.
+        </p>
+        <p>
+          If you purchase an AblePaine game through a third-party platform storefront (such as
+          Steam or itch.io when available), that platform&rsquo;s checkout and refund workflow
+          handles the transaction directly.
+        </p>
+      </section>
+
+      <section class="terms-section" aria-labelledby="mor-heading">
+        <h2 id="mor-heading">3. Orders, Taxes &amp; Merchant of Record</h2>
+        <p>
+          Direct checkout, payment processing, invoicing, receipts, and applicable sales tax, VAT,
+          or GST collection and remittance are handled by AblePaine&rsquo;s authorized Merchant of
+          Record (such as Paddle Billing). Your payment statement and receipt will reflect our
+          Merchant of Record as the seller of record for the transaction, while AblePaine LLC
+          provides the software, downloads, and customer support.
+        </p>
+      </section>
+
+      <aside class="records-boundary" aria-labelledby="records-boundary-heading">
+        <p class="boundary-tag mono">IMPORTANT // RECORDS-ONLY SOFTWARE BOUNDARY</p>
+        <h2 id="records-boundary-heading">4. Records-Only Software Boundary</h2>
+        <p>
+          AblePaine desktop applications and free web calculators are{' '}
+          <strong>local record-keeping and calculation tools only</strong>. They do{' '}
+          <strong>not</strong> provide financial, accounting, tax, legal, medical, or veterinary
+          advice, and they do <strong>not</strong> file tax returns, bank transfers, or regulatory
+          reports on your behalf.
+        </p>
+        <p>
+          You are solely responsible for reviewing and verifying your entries, forecasts, rations,
+          formulas, and exports, consulting qualified professionals where appropriate, and
+          maintaining independent backups of your local files.
+        </p>
+      </aside>
+
+      <section class="terms-section" aria-labelledby="warranty-heading">
+        <h2 id="warranty-heading">5. Warranty, Liability &amp; Contact</h2>
+        <p>
+          AblePaine software and free web tools are provided &ldquo;as is&rdquo; and &ldquo;as
+          available&rdquo; without implied warranties of merchantability or fitness for a
+          particular purpose, except where prohibited by applicable consumer law. To the fullest
+          extent permitted by law, AblePaine LLC is not liable for indirect, incidental, or
+          consequential damages (including lost data or business interruption), and our total
+          aggregate liability for any claim related to a paid product will not exceed the amount
+          you paid for that license.
+        </p>
+        <p>
+          Questions about licensing, refunds, or these terms can be sent to{' '}
+          <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>. You can also review
+          our <a href="/privacy">Privacy Policy</a> and <a href="/support">Support Guide</a>.
+        </p>
+      </section>
+
+      <p class="back-link">
+        <a href="/">&larr; Back to AblePaine</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .doc-shell h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .doc-lede {
+    font-size: var(--text-lg);
+    color: var(--ap-muted);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-thin);
+  }
+
+  .terms-section {
+    margin-bottom: var(--space-8);
+  }
+
+  .terms-section h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .terms-section p,
+  .terms-section li {
+    color: var(--ap-charcoal);
+  }
+
+  .terms-section ul {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+  }
+
+  .records-boundary {
+    background: var(--ap-surface);
+    border: var(--border-plate);
+    border-left: 5px solid var(--ap-rust);
+    border-radius: var(--radius-md);
+    padding: var(--space-5) var(--space-6);
+    margin-block: var(--space-8);
+  }
+
+  .boundary-tag {
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+    color: var(--ap-rust);
+    margin-bottom: var(--space-2);
+  }
+
+  .records-boundary h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .records-boundary p:last-child {
+    margin-bottom: 0;
+  }
+
+  .back-link {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: var(--border-thin);
+    font-weight: 600;
+  }
+
+  .back-link a {
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    text-decoration: underline;
+  }
+</style>

@@ -1,280 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CatalogCard from '../components/CatalogCard.astro';
+import HeroSpecPlate from '../components/home/HeroSpecPlate.astro';
+import AppsLane from '../components/home/AppsLane.astro';
+import GamesLane from '../components/home/GamesLane.astro';
+import ToolsLane from '../components/home/ToolsLane.astro';
+import ManifestoStrip from '../components/home/ManifestoStrip.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
-import { engines } from '../data/engines';
-import { products } from '../data/products';
-
-const orderedProducts = [...products].sort((a, b) => a.featuredOrder - b.featuredOrder);
-
-const principles = [
-  {
-    title: 'Buy once',
-    body: 'One price, paid one time. The software is yours — no recurring rent due every month.',
-  },
-  {
-    title: 'Works offline',
-    body: 'Built to run on your machine, in a barn, on a plane, or off the grid. A connection is never required.',
-  },
-  {
-    title: 'No account',
-    body: 'Nothing to sign up for and no password to leak. Install it and use it on your own terms.',
-  },
-  {
-    title: 'No telemetry',
-    body: 'Your files stay on your hardware. We do not phone home, track usage, or sell data about you.',
-  },
-];
 ---
 
 <BaseLayout
-  title="AblePaine — Software you buy once"
-  description="AblePaine is an independent studio building buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry."
+  title="AblePaine — The Anti-Subscription Software Studio"
+  description="AblePaine builds buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry."
   canonicalPath="/"
   lane="core-meld"
 >
-  <section class="hero-band">
+  <HeroSpecPlate />
+  <AppsLane />
+  <GamesLane />
+  <ToolsLane />
+  <ManifestoStrip />
+
+  <section id="newsletter" class="section newsletter-band" aria-labelledby="newsletter-heading">
     <div class="container">
-      <div class="spec-plate">
-        <div class="spec-plate-bar mono">
-          <span>ABLEPAINE STUDIO // CORE MELD</span>
-          <span>BUY-ONCE · OFFLINE-FIRST</span>
-        </div>
-
-        <div class="spec-plate-body">
-          <img
-            src="/assets/ablepaine-mark-colorway-core-meld.svg"
-            alt="The AblePaine Chevron Cut mark"
-            width="96"
-            height="96"
-            class="hero-mark"
-          />
-          <h1>Software you buy once.</h1>
-          <p class="hero-lede">
-            AblePaine is an independent studio building buy-once, offline-first desktop apps,
-            indie games, and free browser tools. Our desktop catalog is coming soon — PlotMyCash
-            launches first, with our free web benches live today.
-          </p>
-
-          <ul class="pill-row" aria-label="Studio commitments">
-            <li>Buy once</li>
-            <li>Offline-first</li>
-            <li>No accounts</li>
-            <li>No subscriptions</li>
-            <li>No telemetry</li>
-          </ul>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#catalog">See what&rsquo;s coming</a>
-            <a class="btn btn-ghost" href="#newsletter">Join the launch list</a>
-          </div>
-        </div>
+      <div class="newsletter-plate">
+        <p class="kicker">Launch Dispatch</p>
+        <h2 id="newsletter-heading" class="section-title">First word when builds ship</h2>
+        <p class="section-lede">
+          Pick the lanes you care about and drop your email. We&rsquo;ll send a short, plain note
+          when PlotMyCash opens or a new release ships &mdash; nothing else.
+        </p>
+        <NewsletterForm />
       </div>
-    </div>
-  </section>
-
-  <section class="principles-band" aria-label="Studio principles">
-    <div class="container principles-grid">
-      {
-        principles.map((item) => (
-          <div class="principle-item">
-            <h2>{item.title}</h2>
-            <p>{item.body}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section id="catalog" class="section">
-    <div class="container">
-      <p class="kicker">Desktop Apps &amp; Indie Games</p>
-      <h2 class="section-title">Coming soon</h2>
-      <p class="section-lede">
-        Four studio projects in the workshop — desktop tools and games built for local ownership.
-        No release dates promised until builds are ready to ship.
-      </p>
-
-      <div class="catalog-grid">
-        {orderedProducts.map((product) => <CatalogCard product={product} />)}
-      </div>
-    </div>
-  </section>
-
-  <section id="web-tools" class="section section-alt">
-    <div class="container">
-      <p class="kicker">Free on the Web</p>
-      <h2 class="section-title">Live browser benches</h2>
-      <p class="section-lede">
-        Practical calculators and planning tools live in the browser today — free to use, no
-        account required.
-      </p>
-
-      <div class="engines-grid">
-        {
-          engines.map((engine) => (
-            <article class="lane-card engine-card" data-lane={engine.skin}>
-              <span class="lane-badge">Live Free Tool</span>
-              <h3>
-                <a href={engine.url} rel="noopener noreferrer">
-                  {engine.name}
-                </a>
-              </h3>
-              <p>{engine.summary}</p>
-              <p class="engine-link mono">
-                <a href={engine.url} rel="noopener noreferrer">
-                  {engine.domain} &rarr;
-                </a>
-              </p>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section id="newsletter" class="section">
-    <div class="container">
-      <p class="kicker">Launch Dispatch</p>
-      <h2 class="section-title">First word when builds ship</h2>
-      <p class="section-lede">
-        Get a short note when PlotMyCash opens and when new studio apps, games, or web tools go
-        live. No spam, unsubscribe anytime.
-      </p>
-      <NewsletterForm />
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero-band {
-    padding-block: var(--space-10) var(--space-12);
+  .newsletter-band {
+    background: var(--ap-paper);
   }
 
-  .spec-plate {
-    background: var(--ap-surface);
+  .newsletter-plate {
+    background: var(--ap-surface-alt);
     border: var(--border-plate);
+    border-top: 4px solid var(--ap-copper);
     border-radius: var(--radius-lg);
-    overflow: hidden;
-    box-shadow: var(--shadow-card);
+    padding: var(--space-8) var(--space-6);
   }
 
-  .spec-plate-bar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-5);
-    background: var(--ap-ink);
-    color: var(--ap-on-ink);
-    border-bottom: 3px solid var(--ap-copper);
-    font-size: var(--text-xs);
-    letter-spacing: 0.1em;
-  }
-
-  .spec-plate-body {
-    padding: var(--space-10) var(--space-6);
-    text-align: center;
-    max-width: 48rem;
-    margin-inline: auto;
-  }
-
-  .hero-mark {
-    margin-inline: auto;
-    margin-bottom: var(--space-5);
-  }
-
-  .spec-plate-body h1 {
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-4);
-  }
-
-  .hero-lede {
-    color: var(--ap-muted);
-    font-size: var(--text-lg);
-    max-width: 40rem;
-    margin-inline: auto;
-    margin-bottom: var(--space-6);
-  }
-
-  .pill-row {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-2);
-    padding: 0;
-    margin: 0 0 var(--space-8);
-  }
-
-  .pill-row li {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--ap-rust);
-    border: 1px solid var(--ap-copper);
-    border-radius: var(--radius-pill);
-    padding: 0.25rem 0.75rem;
-    background: rgba(184, 115, 51, 0.08);
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-3);
-  }
-
-  .principles-band {
-    border-top: var(--border-thin);
-    border-bottom: var(--border-thin);
-    background: var(--ap-surface);
-  }
-
-  .principles-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: var(--space-6);
-    padding-block: var(--space-8);
-  }
-
-  .principle-item h2 {
-    font-size: var(--text-lg);
-    margin-bottom: var(--space-2);
-  }
-
-  .principle-item p {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--ap-muted);
-  }
-
-  .catalog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: var(--space-5);
-  }
-
-  .engines-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: var(--space-4);
-  }
-
-  .engine-card {
-    height: 100%;
-  }
-
-  .engine-link {
-    margin-top: auto;
-    font-size: var(--text-sm);
-    font-weight: 500;
-  }
-
-  .engine-link a {
-    text-decoration: none;
-  }
-
-  .engine-link a:hover {
-    text-decoration: underline;
+  @media (max-width: 520px) {
+    .newsletter-plate {
+      padding: var(--space-6) var(--space-4);
+    }
   }
 </style>

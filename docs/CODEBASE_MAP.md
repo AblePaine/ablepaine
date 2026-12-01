@@ -2,16 +2,16 @@
 
 ## Root Configuration
 - `package.json` — Astro 7 static site, `@astrojs/sitemap`, self-hosted `@fontsource` fonts (`zilla-slab`, `libre-franklin`, `ibm-plex-mono`), `@astrojs/check`, TypeScript, and Vitest.
-- `astro.config.mjs` — `site: 'https://www.ablepaine.com'`, `output: 'static'`, `@astrojs/sitemap`, dev server bound to `0.0.0.0` on `Number(process.env.PORT) || 4321`.
+- `astro.config.mjs` — `site: 'https://www.ablepaine.com'`, `output: 'static'`, `@astrojs/sitemap`, dev server bound to `0.0.0.0` on `Number(process.env.PORT) || 4321` (`PORT=5177` in active dev).
 - `tsconfig.json` — Extends `astro/tsconfigs/strict`.
 - `vitest.config.ts` — Node test runner matching `src/**/*.test.ts`.
 - `vercel.json` — Static `dist/` output, `cleanUrls: true`, canonical 301 redirect from apex `ablepaine.com` to `https://www.ablepaine.com`.
 - `.env.example` — Documents optional `PUBLIC_UMAMI_SRC`, `PUBLIC_UMAMI_WEBSITE_ID`, and `PORT`.
 
 ## Public Static Assets (`public/`)
-- `public/assets/` — Preserved locked Chevron Cut SVGs (`ablepaine-mark-*.svg`) and PNG favicons/social mark (`favicon-16.png`, `favicon-32.png`, `mark-color-on-ink-512.png`), unmodified from the production brand set.
+- `public/assets/` — Preserved locked Chevron Cut SVGs (`ablepaine-mark-*.svg`), official Zilla Slab Bold horizontal PNG lockups (`logo-site-primary-w600.png`, `logo-site-primary-w1200.png`, `logo-site-reversed-w600.png`, `logo-site-reversed-w1200.png`), and PNG favicons/social mark (`favicon-16.png`, `favicon-32.png`, `mark-color-on-ink-512.png`).
 - `public/robots.txt` — Allows crawling and points to `https://www.ablepaine.com/sitemap-index.xml`.
-- `public/llms.txt` — Plain-text studio summary aligned to locked Turn 2 product & engine rulings.
+- `public/llms.txt` — Plain-text studio summary aligned to locked Turn 2 product & engine rulings plus `/manifesto`, `/support`, `/terms`, 30-day refunds, and records-only boundary.
 
 ## Styles (`src/styles/`)
 - `src/styles/tokens.css` — Locked Core Meld palette (`#16233F`, `#232428`, `#A63D29`, `#B87333`, `#FAFCF8`), font stacks, spacing, radii, container widths, and default skin variables.
@@ -20,18 +20,30 @@
 
 ## Shared Shell & Components (`src/layouts/`, `src/components/`)
 - `src/layouts/BaseLayout.astro` — Document shell loading self-hosted fonts, Core Meld CSS, canonical `<link>`, Open Graph/Twitter meta, Organization JSON-LD, Chevron Cut favicons, and conditional first-party Umami `<script>`.
-- `src/components/Header.astro` — Official Chevron Cut mark + Zilla Slab Bold horizontal wordmark linking to `/`, desktop nav, and accessible mobile drawer toggle (`aria-expanded` + Escape close).
-- `src/components/Footer.astro` — Lab Ink footer with reversed mono mark, AblePaine LLC copyright, email, `@AblePaineLLC`, GitHub, `/privacy`, and `/llms.txt`.
-- `src/components/CatalogCard.astro` — Data-driven product card supporting per-lane skins, optional suite labels, platform chips, conditional pricing, and `typographic_spec_card` styling.
-- `src/components/NewsletterForm.astro` — Preserved Kit umbrella launch-list capture rail (`10079829`).
+- `src/components/Header.astro` — Official Zilla Slab Bold primary PNG lockup (`w600`/`w1200` `srcset`, `alt="AblePaine"`), single-row desktop nav (`Desktop Apps`, `Indie Games`, `Free Tools`, `Manifesto`, `Support`, `Get Launch News`), and accessible mobile drawer (`aria-expanded` + Escape close).
+- `src/components/Footer.astro` — Lab Ink footer with reversed Zilla Slab Bold PNG lockup, AblePaine LLC copyright, direct links to `/manifesto`, `/support`, `/terms`, `/privacy`, `/llms.txt`, `contact@ablepaine.com`, `@AblePaineLLC`, and GitHub `AblePaine`.
+- `src/components/CatalogCard.astro` — Data-driven product card supporting per-lane skins, family plates (`PlotMy Ledger Family` / `Herd & Land family`), `"What we refuse to add"` callouts, platform chips, conditional pricing, `typographic_spec_card` spec sheet for `The Last Dynamo`, and `#newsletter` launch-news CTA.
+- `src/components/NewsletterForm.astro` — Segmented Kit capture form wired to `src/data/newsletter.ts` with 4 accessible interest checkboxes; omits `name="tags[]"` when `kitTagId` is `null` so umbrella signups submit safely without invalid tag errors.
+
+### Home Lane Components (`src/components/home/`)
+- `src/components/home/HeroSpecPlate.astro` — 5-second positioning hero, tactile `IBM Plex Mono` copper-rule Spec Plate, dynamic pre-launch status notice driven from `products.ts`, and 3 lane-jump pills (`#apps`, `#games`, `#tools`).
+- `src/components/home/AppsLane.astro` — Lane A (`#apps`, Core Meld) rendering `PlotMyCash` (`core-meld`) and `HerdRow` (`rust-mono`).
+- `src/components/home/GamesLane.astro` — Lane B (`#games`, full-bleed dark `neon-circuit` band) rendering `Breaker's Reach` and `The Last Dynamo` (`typographic_spec_card`).
+- `src/components/home/ToolsLane.astro` — Lane C (`#tools`, full-bleed `copper-works` band) rendering the 4 live free web tools with plain-noun labels and external links.
+- `src/components/home/ManifestoStrip.astro` — Four studio commitments (`Buy once`, `Offline-first`, `No accounts`, `v1.x free forever`) and `/manifesto` link.
 
 ## Typed Data Catalog (`src/data/`)
 - `src/data/types.ts` — TypeScript interfaces (`Product`, `Suite`, `WebEngine`, `PlatformTarget`, `ProductStatus`, `LaneSkin`, `DownloadSpec`, `PricingSpec`, `CheckoutSpec`).
 - `src/data/suites.ts` — `plotmy-ledger` and `herd-and-land` (both `isSuiteUpsell: false`).
 - `src/data/products.ts` — Exactly 4 public catalog records (`plotmycash`, `herdrow`, `breakers-reach`, `the-last-dynamo`).
-- `src/data/engines.ts` — Exactly 4 verified live Lane C tools (`doughmatrix`, `microradicle`, `saponis`, `weekend-atlas`).
+- `src/data/engines.ts` — Exactly 4 verified live Lane C tools (`doughmatrix`, `microradicle`, `saponis`, `weekend-atlas`) with plain-noun category labels.
+- `src/data/newsletter.ts` — Preserved Kit form `actionUrl` (`10079829`) and the 4 interest segments (`finance_business`, `ranch_rural`, `indie_games`, `all_releases`).
 - `src/data/__tests__/catalog.test.ts` — Vitest schema validation, locked rulings assertions, excluded-title guard, and privacy/third-party URL scanner.
+- `src/data/__tests__/step1.test.ts` — Step 1 hygiene tests validating `newsletter.ts`, zero third-party domains, zero excluded titles, zero `$79` leaks, and `<= 350`-line limit across `src/`.
 
 ## Pages (`src/pages/`)
-- `src/pages/index.astro` — Step 0 baseline home rendered from `products` and `engines` with Core Meld Spec Plate hero, four principles, skin-aware catalog & web-tool grids, and Kit newsletter form.
-- `src/pages/privacy.astro` — Plain-spoken privacy policy inside `BaseLayout` (zero product telemetry, self-hosted fonts, cookie-free first-party analytics only, optional Kit opt-in).
+- `src/pages/index.astro` — 3-lane Studio Home composing `HeroSpecPlate`, `AppsLane`, `GamesLane`, `ToolsLane`, `ManifestoStrip`, and `#newsletter`.
+- `src/pages/manifesto.astro` — Full AblePaine doctrine and Fair Versioning Policy comparison table (`v1.x` vs. `v2.0+`).
+- `src/pages/support.astro` — Async email boundary box, zero-JS native `<details>` FAQ accordion, Windows SmartScreen / macOS Gatekeeper walkthroughs, and SHA-256 verification commands.
+- `src/pages/terms.astro` — Plain-English perpetual buy-once license, 30-day no-questions-asked refund policy, Merchant of Record billing notice, prominent Records-Only Software Boundary, and AblePaine LLC warranty/liability terms.
+- `src/pages/privacy.astro` — Plain-spoken privacy policy inside `BaseLayout`.

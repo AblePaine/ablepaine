@@ -20,6 +20,7 @@ export const products: readonly Product[] = [
       'Direct CSV, OFX, and QIF bank statement import',
       'Zero Plaid or third-party bank-login middleman',
     ],
+    refusesToAdd: 'No Plaid bank-login middleman, no cloud lock-in, and no monthly rent.',
     platforms: [
       { os: 'linux', status: 'shipping', label: 'Linux' },
       { os: 'windows', status: 'shipping', label: 'Windows' },
@@ -57,6 +58,7 @@ export const products: readonly Product[] = [
       'Pasture grazing logs and herd history offline',
       'CattleMax import with local file ownership',
     ],
+    refusesToAdd: 'No barn-signal dependency, no cloud-only lock-in, and no per-head subscription.',
     platforms: [
       { os: 'linux', status: 'in_progress', label: 'Linux' },
       { os: 'windows', status: 'in_progress', label: 'Windows' },
@@ -87,6 +89,7 @@ export const products: readonly Product[] = [
       'Offline-capable with direct P2P and LAN multiplayer',
       'Zero microtransactions and zero live-service servers',
     ],
+    refusesToAdd: 'No battle passes, no cash shop, and no always-online server kill switch.',
     platforms: [
       { os: 'linux', status: 'in_progress', label: 'Linux' },
       { os: 'windows', status: 'in_progress', label: 'Windows' },

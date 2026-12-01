@@ -1,0 +1,93 @@
+---
+import { engines } from '../../data/engines';
+---
+
+<section id="tools" class="section tools-lane" data-lane="copper-works" aria-labelledby="tools-heading">
+  <div class="container">
+    <p class="kicker tools-kicker">Lane 03 // Free Web Tools</p>
+    <h2 id="tools-heading" class="section-title tools-title">Free calculators &amp; field guides</h2>
+    <p class="section-lede tools-lede">
+      Four practical browser tools live today &mdash; open them, run your numbers, and close the
+      tab. Free to use with no account required.
+    </p>
+
+    <div class="tools-grid">
+      {
+        engines.map((engine) => (
+          <article class="lane-card tool-card" data-lane={engine.skin}>
+            <span class="lane-badge">{engine.category}</span>
+            <h3>
+              <a href={engine.url} target="_blank" rel="noopener noreferrer">
+                {engine.name}
+              </a>
+            </h3>
+            <p class="tool-tagline">{engine.tagline}</p>
+            <p class="tool-summary">{engine.summary}</p>
+            <p class="tool-link mono">
+              <a href={engine.url} target="_blank" rel="noopener noreferrer">
+                Open {engine.domain} <span aria-hidden="true">&nearr;</span>
+              </a>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .tools-lane {
+    background-color: var(--skin-bg);
+    color: var(--skin-text);
+    border-bottom: 2px solid var(--skin-border);
+  }
+
+  .tools-kicker {
+    color: var(--skin-badge-text);
+  }
+
+  .tools-title {
+    color: var(--skin-heading);
+  }
+
+  .tools-lede {
+    color: var(--skin-muted);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .tool-card {
+    height: 100%;
+  }
+
+  .tool-tagline {
+    color: var(--skin-text);
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+
+  .tool-summary {
+    font-size: 0.9rem;
+  }
+
+  .tool-link {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--skin-border);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+
+  .tool-link a {
+    text-decoration: none;
+    color: var(--skin-link);
+  }
+
+  .tool-link a:hover {
+    text-decoration: underline;
+  }
+</style>

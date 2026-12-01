@@ -1,26 +1,51 @@
 ---
 const year = 2026;
+
+const siteLinks = [
+  { label: 'Manifesto', href: '/manifesto' },
+  { label: 'Support', href: '/support' },
+  { label: 'Terms & Refunds', href: '/terms' },
+  { label: 'Privacy', href: '/privacy' },
+  { label: 'llms.txt', href: '/llms.txt' },
+];
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-brand">
-      <img
-        src="/assets/ablepaine-mark-reversed-mono.svg"
-        alt=""
-        width="28"
-        height="28"
-      />
-      <span>&copy; {year} AblePaine LLC</span>
-    </p>
+    <div class="footer-brand-col">
+      <a class="footer-logo-link" href="/" aria-label="AblePaine home">
+        <img
+          src="/assets/logo-site-reversed-w600.png"
+          srcset="/assets/logo-site-reversed-w600.png 600w, /assets/logo-site-reversed-w1200.png 1200w"
+          sizes="130px"
+          alt="AblePaine"
+          width="600"
+          height="156"
+          class="footer-logo"
+          decoding="async"
+        />
+      </a>
+      <p class="footer-copy">
+        &copy; {year} AblePaine LLC. Buy-once software &amp; indie games.
+      </p>
+    </div>
 
-    <nav class="footer-links" aria-label="Footer links">
-      <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>
-      <a href="https://x.com/AblePaineLLC" rel="noopener noreferrer">@AblePaineLLC</a>
-      <a href="https://github.com/AblePaine" rel="noopener noreferrer">GitHub</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/llms.txt">llms.txt</a>
-    </nav>
+    <div class="footer-nav-col">
+      <nav class="footer-links" aria-label="Studio pages">
+        {siteLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+      <div class="footer-contact" aria-label="Studio contact and profiles">
+        <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://x.com/AblePaineLLC" target="_blank" rel="noopener noreferrer">
+          @AblePaineLLC
+        </a>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href="https://github.com/AblePaine" target="_blank" rel="noopener noreferrer">
+          GitHub (AblePaine)
+        </a>
+      </div>
+    </div>
   </div>
 </footer>
 
@@ -29,40 +54,86 @@ const year = 2026;
     background: var(--ap-ink);
     color: var(--ap-on-ink);
     border-top: 3px solid var(--ap-copper);
-    padding-block: var(--space-8);
+    padding-block: var(--space-10);
   }
 
   .footer-inner {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-4);
+    gap: var(--space-6);
   }
 
-  .footer-brand {
+  .footer-brand-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .footer-logo-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-3);
+    text-decoration: none;
+  }
+
+  .footer-logo {
+    height: 1.85rem;
+    width: auto;
+    display: block;
+  }
+
+  .footer-copy {
     margin: 0;
     font-size: var(--text-sm);
-    font-weight: 500;
+    color: var(--ap-on-ink-muted);
   }
 
-  .footer-links {
+  .footer-nav-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+
+  .footer-links,
+  .footer-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-5);
-  }
-
-  .footer-links a {
-    color: var(--ap-on-ink-muted);
-    text-decoration: none;
+    align-items: center;
+    gap: var(--space-4);
     font-size: var(--text-sm);
   }
 
-  .footer-links a:hover {
+  .footer-contact {
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .footer-links a,
+  .footer-contact a {
+    color: var(--ap-on-ink);
+    text-decoration: none;
+  }
+
+  .footer-contact a {
+    color: var(--ap-on-ink-muted);
+  }
+
+  .footer-links a:hover,
+  .footer-contact a:hover {
     color: #ffffff;
     text-decoration: underline;
+  }
+
+  .footer-sep {
+    color: var(--ap-copper);
+  }
+
+  @media (max-width: 720px) {
+    .footer-nav-col {
+      align-items: flex-start;
+    }
   }
 </style>
