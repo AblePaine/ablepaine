@@ -33,3 +33,9 @@
 ## Next Milestone
 - **Step 2:** Dedicated `/apps/[slug]` and `/games/[slug]` product pages and dual-state catalog status flip (`coming_soon` -> `live` / `wishlist`).
 - **Step 3:** `/compare/[slug]` comparison pages and post-launch conversion polish.
+
+## Pip Verification — Step 1 (2026-12-01)
+- Independent re-runs by Pip: `astro check` 0 errors, `vitest` 14/14 (2 files), `astro build` clean (5 pages), longest `src/` file 318 lines, `dist/` audit all-zero (third-party domains, excluded titles, farm/location strings, `$79`, localhost). Lockup PNG present on all 5 built pages; canonicals on all 5.
+- Kit form markup verified in the build: exactly 4 segment checkboxes with `data-kit-segment`, `all_releases` checked, zero rendered `name="tags[]"` inputs while IDs are null (the two `tags[]` strings in the HTML are the form JS selector, not inputs).
+- **Pip Test Round (against dev server :5177): 5/5 PASS.** (1) Lockup + hero: PNG lockup serves 200 with srcset, spec plate complete, honest pre-launch note renders. (2) Lanes: all four `data-lane` skins present; PlotMyCash chips + Ledger family line, HerdRow Rust Mono + Herd & Land family line with no price, Breaker's Reach co-op colony pitch, Last Dynamo In Pre-Production, exactly 4 Lane C links. (3) Segmented Kit form as above. (4) Trust pages: manifesto versioning table, support `<details>` FAQs + SmartScreen/Gatekeeper + all three SHA-256 commands, terms refund/MoR/Records-Only; internal-link audit across all pages = zero 404s. (5) llms.txt carries /manifesto, /support, /terms + refund/records-only summary; canonicals use www. Visual/console layer (375px feel, drawer motion) remains the founder eyeball pass at http://100.81.87.117:5177/.
+- `scripts/verify.sh` still absent from the repo (builder ran equivalents directly, as at Step 0); creating it remains an open hygiene item.
