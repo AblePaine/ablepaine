@@ -22,7 +22,7 @@ export const newsletterSegments: readonly NewsletterSegment[] = [
   {
     key: 'finance_business',
     label: 'Finance & Business Apps',
-    description: 'PlotMyCash and future PlotMy Ledger desktop tools.',
+    description: 'PlotMyCash and future PlotMy Ledger applications.',
     kitTagId: null,
     defaultChecked: false,
   },

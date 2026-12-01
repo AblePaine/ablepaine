@@ -1,8 +1,8 @@
 # AblePaine
 
-> AblePaine (AblePaine LLC) is an independent anti-subscription software and game studio building buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry.
+> AblePaine (AblePaine LLC) is an independent software and game studio building buy-once, offline-first applications, indie games, and free browser tools. No accounts, no subscriptions, no telemetry — and we never collect or store your data.
 
-## Lane A — Desktop Apps (Coming Soon)
+## Lane A — Applications (Coming Soon)
 
 - **PlotMyCash** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund.
 - **HerdRow** (In Development — Herd & Land family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced.
@@ -23,7 +23,7 @@
 
 - **Buy Once & Fair Versioning:** One-time purchase with `v1.x` bug fixes and point updates free forever. Optional `v2.0+` upgrades never break, nag, or expire `v1.x`.
 - **30-Day No-Questions-Asked Refund Policy:** Full refund within 30 calendar days on direct purchases by emailing `contact@ablepaine.com` with receipt/order ID. Direct checkout, taxes, and receipts are handled by AblePaine's Merchant of Record.
-- **Records-Only Software Boundary:** AblePaine desktop apps and calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
+- **Records-Only Software Boundary:** AblePaine applications and calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
 - **Privacy & Offline-First:** Open local files (SQLite, CSV, JSON, PDF, HTML), zero product telemetry, zero forced accounts, self-hosted website fonts, and no third-party ad/tracker scripts.
 
 ## Pages & Contact
