@@ -1,0 +1,83 @@
+/* AblePaine Per-Lane Visual Skin Palettes */
+
+/* Studio Default — Lab Ink, Warm Charcoal, Bench Copper, Rust Red, Paper */
+[data-lane="core-meld"] {
+  --skin-bg: var(--ap-paper);
+  --skin-surface: var(--ap-surface);
+  --skin-text: var(--ap-charcoal);
+  --skin-heading: var(--ap-ink);
+  --skin-muted: var(--ap-muted);
+  --skin-accent: var(--ap-rust);
+  --skin-accent-secondary: var(--ap-copper);
+  --skin-border: var(--ap-border);
+  --skin-badge-bg: rgba(166, 61, 41, 0.11);
+  --skin-badge-text: var(--ap-rust);
+  --skin-chip-bg: rgba(22, 35, 63, 0.07);
+  --skin-chip-text: var(--ap-ink);
+  --skin-link: var(--ap-rust);
+  --skin-rule: var(--ap-copper);
+}
+
+/* Lane C Free Web Tools — Blue-Steel + Brushed Copper + Bronze Plate Accents */
+[data-lane="copper-works"] {
+  --skin-bg: #EEF2F5;
+  --skin-surface: #F7F9FB;
+  --skin-text: #1E2A36;
+  --skin-heading: #16283B;
+  --skin-muted: #4A5B6B;
+  --skin-accent: #B87333;
+  --skin-accent-secondary: #8C6239;
+  --skin-border: #C4CFD8;
+  --skin-badge-bg: rgba(184, 115, 51, 0.14);
+  --skin-badge-text: #7D4B1B;
+  --skin-chip-bg: rgba(22, 40, 59, 0.08);
+  --skin-chip-text: #16283B;
+  --skin-link: #8A4F1A;
+  --skin-rule: #B87333;
+  background-image: linear-gradient(180deg, rgba(184, 115, 51, 0.05) 0%, transparent 32%);
+}
+
+/* Lane B Indie Games — Cyan / Magenta / Violet Accents on Near-Black Surface */
+[data-lane="neon-circuit"] {
+  --skin-bg: #0D1017;
+  --skin-surface: #131824;
+  --skin-text: #DCE3F0;
+  --skin-heading: #F3F6FC;
+  --skin-muted: #9BA7BE;
+  --skin-accent: #38D9E8;
+  --skin-accent-secondary: #E04A9C;
+  --skin-border: #263147;
+  --skin-badge-bg: rgba(143, 107, 255, 0.18);
+  --skin-badge-text: #B8A3FF;
+  --skin-chip-bg: rgba(56, 217, 232, 0.12);
+  --skin-chip-text: #7AE8F2;
+  --skin-link: #38D9E8;
+  --skin-rule: #E04A9C;
+  background-image: radial-gradient(circle at top right, rgba(143, 107, 255, 0.12), transparent 55%);
+}
+
+/* Rural / Ranch Tools (HerdRow) — Mottled Rust Patina on Grained Paper */
+[data-lane="rust-mono"] {
+  --skin-bg: #F3EFE4;
+  --skin-surface: #F8F4EA;
+  --skin-text: #27221E;
+  --skin-heading: #2B1F1B;
+  --skin-muted: #5E5348;
+  --skin-accent: #8F3422;
+  --skin-accent-secondary: #764A32;
+  --skin-border: #CFC4B0;
+  --skin-badge-bg: rgba(143, 52, 34, 0.12);
+  --skin-badge-text: #7D2A1A;
+  --skin-chip-bg: rgba(118, 74, 50, 0.11);
+  --skin-chip-text: #4F3323;
+  --skin-link: #8F3422;
+  --skin-rule: #8F3422;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(94, 83, 72, 0.025) 0px,
+      rgba(94, 83, 72, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}

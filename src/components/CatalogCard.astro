@@ -1,0 +1,148 @@
+---
+import { getSuiteById } from '../data/suites';
+import type { Product } from '../data/types';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const suite = getSuiteById(product.suiteId);
+const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
+---
+
+<article
+  class:list={['lane-card', 'catalog-card', { 'spec-card': isTypographicSpec }]}
+  data-lane={product.skin}
+  data-product={product.slug}
+>
+  <div class="card-top">
+    <span class="lane-badge">{product.badge}</span>
+    {suite && <span class="card-family mono">{suite.name}</span>}
+  </div>
+
+  {
+    isTypographicSpec && (
+      <div class="spec-plate-strip mono" aria-label="Pre-production specification card">
+        <span>SPEC SHEET // PRE-PRODUCTION</span>
+        <span>GRID TACTICS · FRONTIER RIM</span>
+      </div>
+    )
+  }
+
+  <h3>{product.name}</h3>
+  <p class="card-tagline">{product.tagline}</p>
+  <p class="card-summary">{product.summary}</p>
+
+  <ul class="card-highlights">
+    {product.highlights.map((item) => <li>{item}</li>)}
+  </ul>
+
+  <div class="card-footer">
+    {
+      product.platforms.length > 0 && (
+        <ul class="lane-meta" aria-label={`${product.name} platforms`}>
+          {product.platforms.map((platform) => (
+            <li class:list={['lane-chip', { 'chip-progress': platform.status === 'in_progress' }]}>
+              {platform.label}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      product.pricing && (
+        <p class="card-pricing mono">
+          {product.pricing.founding !== null ? (
+            <>
+              <strong>${product.pricing.founding}</strong> founding &middot; ${product.pricing.standard}{' '}
+              standard
+            </>
+          ) : (
+            <>
+              <strong>${product.pricing.standard}</strong> buy-once
+            </>
+          )}{' '}
+          &middot; {product.pricing.refundDays}-day refund
+        </p>
+      )
+    }
+  </div>
+</article>
+
+<style>
+  .catalog-card {
+    height: 100%;
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .card-family {
+    font-size: var(--text-xs);
+    color: var(--skin-muted);
+  }
+
+  .spec-card {
+    border-style: dashed;
+    border-top-style: solid;
+  }
+
+  .spec-plate-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border: 1px dashed var(--skin-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--skin-accent);
+    background: rgba(56, 217, 232, 0.05);
+  }
+
+  .card-tagline {
+    color: var(--skin-text);
+    font-weight: 600;
+    font-size: 0.96rem;
+  }
+
+  .card-summary {
+    font-size: 0.93rem;
+  }
+
+  .card-highlights {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--skin-muted);
+  }
+
+  .card-footer {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--skin-border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .chip-progress {
+    border: 1px dashed var(--skin-border);
+  }
+
+  .card-pricing {
+    font-size: var(--text-xs);
+    color: var(--skin-text);
+  }
+</style>

@@ -1,0 +1,204 @@
+---
+const navLinks = [
+  { label: 'Catalog', href: '/#catalog' },
+  { label: 'Free Tools', href: '/#web-tools' },
+  { label: 'Newsletter', href: '/#newsletter' },
+  { label: 'Privacy', href: '/privacy' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-lockup" href="/" aria-label="AblePaine home">
+      <img
+        src="/assets/ablepaine-mark-colorway-core-meld.svg"
+        alt=""
+        width="36"
+        height="36"
+        class="brand-mark"
+      />
+      <span class="brand-wordmark">
+        Able<span class="brand-wordmark-accent">Paine</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <button
+      type="button"
+      class="nav-toggle"
+      id="nav-toggle-btn"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Open navigation menu"
+    >
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <nav
+    id="mobile-nav-drawer"
+    class="nav-drawer"
+    aria-label="Mobile navigation"
+    hidden
+  >
+    <div class="container nav-drawer-links">
+      {navLinks.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('nav-toggle-btn');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggle || !drawer) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute(
+        'aria-label',
+        open ? 'Close navigation menu' : 'Open navigation menu'
+      );
+      drawer.hidden = !open;
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--ap-paper);
+    border-bottom: var(--border-thin);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 4.25rem;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--ap-ink);
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .brand-wordmark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--ap-ink);
+  }
+
+  .brand-wordmark-accent {
+    color: var(--ap-rust);
+  }
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .nav-desktop a {
+    color: var(--ap-charcoal);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .nav-desktop a:hover {
+    color: var(--ap-rust);
+  }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.45rem;
+    background: transparent;
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .nav-toggle-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--ap-ink);
+    border-radius: 1px;
+  }
+
+  .nav-drawer {
+    background: var(--ap-paper);
+    border-top: var(--border-thin);
+    border-bottom: 2px solid var(--ap-ink);
+    padding-block: var(--space-4);
+  }
+
+  .nav-drawer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .nav-drawer-links a {
+    color: var(--ap-ink);
+    text-decoration: none;
+    font-weight: 600;
+    padding-block: var(--space-1);
+  }
+
+  .nav-drawer-links a:hover {
+    color: var(--ap-rust);
+  }
+
+  @media (max-width: 680px) {
+    .nav-desktop {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+    }
+  }
+</style>

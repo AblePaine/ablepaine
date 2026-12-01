@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — AblePaine"
+  description="AblePaine's privacy policy: zero telemetry in apps and games, no third-party ad or tracking scripts, self-hosted fonts, and cookie-free first-party analytics only."
+  canonicalPath="/privacy"
+  lane="core-meld"
+>
+  <article class="section">
+    <div class="container-narrow policy-doc">
+      <p class="kicker">Privacy Policy</p>
+      <h1>Plain-spoken privacy</h1>
+      <p class="policy-lede">
+        AblePaine LLC builds software you buy once and run on your own hardware. We do not sell
+        personal data, run ad trackers, or collect telemetry from our products.
+      </p>
+
+      <section class="policy-section">
+        <h2>Desktop apps and indie games</h2>
+        <p>
+          Our desktop applications and offline games include <strong>zero telemetry</strong>. They
+          do not require user accounts, do not phone home with usage metrics, and do not upload your
+          local ledgers, records, or save files to AblePaine servers. Your files stay on your
+          machine.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>This website (www.ablepaine.com)</h2>
+        <p>
+          We do not load third-party ad networks, social pixels, Google Analytics, or remote font
+          CDNs. All typefaces are self-hosted from this site, and we do not set tracking cookies.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>Cookie-free first-party analytics</h2>
+        <p>
+          When enabled on our web properties, we use first-party, cookie-free Umami analytics
+          solely to measure aggregate page traffic and broken links. It does not set cookies, does
+          not fingerprint visitors, and does not track you across websites.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>Optional launch newsletter</h2>
+        <p>
+          Signing up for the launch dispatch is optional. If you enter your email address and click
+          Subscribe, your address is sent to Kit solely to deliver launch announcements and studio
+          updates. Every email includes a one-click unsubscribe link.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>Contact</h2>
+        <p>
+          Questions about this policy or your newsletter subscription can be sent to{' '}
+          <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>.
+        </p>
+      </section>
+
+      <p class="back-link">
+        <a href="/">&larr; Back to AblePaine</a>
+      </p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy-doc h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .policy-lede {
+    font-size: var(--text-lg);
+    color: var(--ap-muted);
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-thin);
+  }
+
+  .policy-section {
+    margin-bottom: var(--space-6);
+  }
+
+  .policy-section h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .policy-section p {
+    color: var(--ap-charcoal);
+  }
+
+  .back-link {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: var(--border-thin);
+    font-weight: 600;
+  }
+
+  .back-link a {
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    text-decoration: underline;
+  }
+</style>

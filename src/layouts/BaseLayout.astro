@@ -1,0 +1,91 @@
+---
+import '@fontsource/zilla-slab/600.css';
+import '@fontsource/zilla-slab/700.css';
+import '@fontsource/libre-franklin/400.css';
+import '@fontsource/libre-franklin/500.css';
+import '@fontsource/libre-franklin/600.css';
+import '@fontsource/libre-franklin/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+
+import '../styles/tokens.css';
+import '../styles/skins.css';
+import '../styles/base.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { LaneSkin } from '../data/types';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  lane?: LaneSkin;
+  ogImage?: string;
+}
+
+const {
+  title,
+  description = 'AblePaine builds buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry.',
+  canonicalPath,
+  lane = 'core-meld',
+  ogImage = 'https://www.ablepaine.com/assets/mark-color-on-ink-512.png',
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://www.ablepaine.com');
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, siteBase).toString();
+
+const umamiSrc = (import.meta.env.PUBLIC_UMAMI_SRC ?? '').trim();
+const umamiId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '').trim();
+const enableUmami = Boolean(umamiSrc && umamiId);
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AblePaine',
+  legalName: 'AblePaine LLC',
+  url: 'https://www.ablepaine.com/',
+  logo: 'https://www.ablepaine.com/assets/mark-color-on-ink-512.png',
+  email: 'contact@ablepaine.com',
+  sameAs: ['https://x.com/AblePaineLLC', 'https://github.com/AblePaine'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AblePaine" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/ablepaine-mark-colorway-core-meld.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+
+    {enableUmami && <script is:inline defer src={umamiSrc} data-website-id={umamiId} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <Header />
+    <main id="main-content" data-lane={lane}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

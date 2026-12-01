@@ -1,0 +1,114 @@
+---
+// Preserves the existing Kit umbrella launch-list capture rail.
+const kitFormId = '10079829';
+---
+
+<div class="newsletter-wrap" data-kit-form-id={kitFormId}>
+  <form class="newsletter-form" id="ablepaine-newsletter-form" novalidate>
+    <label for="newsletter-email" class="sr-only">Email address</label>
+    <input
+      id="newsletter-email"
+      name="email_address"
+      type="email"
+      autocomplete="email"
+      placeholder="you@example.com"
+      required
+    />
+    <button type="submit" class="btn btn-primary">Subscribe</button>
+    <p class="newsletter-msg" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
+<script is:inline>
+  (() => {
+    const wrap = document.querySelector('.newsletter-wrap[data-kit-form-id]');
+    const form = document.getElementById('ablepaine-newsletter-form');
+    if (!wrap || !form) return;
+
+    const formId = wrap.getAttribute('data-kit-form-id');
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      const button = form.querySelector('button[type="submit"]');
+      const msg = form.querySelector('.newsletter-msg');
+      if (!input || !button || !msg || !formId) return;
+
+      const address = input.value.trim();
+      msg.textContent = '';
+      msg.className = 'newsletter-msg';
+
+      if (!emailRe.test(address)) {
+        msg.textContent = "That email address doesn't look right — please check it and try again.";
+        msg.classList.add('err');
+        return;
+      }
+
+      button.disabled = true;
+      input.disabled = true;
+
+      try {
+        await fetch(`https://app.kit.com/forms/${formId}/subscriptions`, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ email_address: address }).toString(),
+        });
+        wrap.innerHTML =
+          '<p class="newsletter-done" role="status">You\u2019re on the list — welcome aboard.</p>';
+      } catch {
+        button.disabled = false;
+        input.disabled = false;
+        msg.textContent = "That didn't go through — please check your connection and try again.";
+        msg.classList.add('err');
+      }
+    });
+  })();
+</script>
+
+<style>
+  .newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    max-width: 34rem;
+  }
+
+  .newsletter-form input[type='email'] {
+    flex: 1 1 16rem;
+    height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--ap-border-strong);
+    border-radius: var(--radius-md);
+    font: inherit;
+    background: var(--ap-surface);
+    color: var(--ap-charcoal);
+  }
+
+  .newsletter-form button {
+    height: 2.75rem;
+  }
+
+  .newsletter-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .newsletter-msg {
+    flex-basis: 100%;
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+  }
+
+  .newsletter-msg.err {
+    color: var(--ap-rust);
+    font-weight: 600;
+  }
+
+  .newsletter-done {
+    margin: 0;
+    font-weight: 600;
+    color: var(--ap-success);
+  }
+</style>

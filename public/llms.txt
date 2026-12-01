@@ -1,0 +1,31 @@
+# AblePaine
+
+> AblePaine (AblePaine LLC) is an independent software and game studio building buy-once, offline-first desktop apps, indie games, and free browser tools. No accounts, no subscriptions, no telemetry.
+
+## Desktop Apps & Indie Games (Coming Soon)
+
+- **PlotMyCash** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with CSV/OFX/QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day refund.
+- **HerdRow** (In Development — Herd & Land Family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced.
+- **Breaker's Reach** (In Active Development): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. Offline-capable with P2P and LAN multiplayer; zero microtransactions, zero live-service servers.
+- **The Last Dynamo** (In Pre-Production): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier.
+
+## Free Web Tools (Live, No Account)
+
+- [DoughMatrix](https://doughmatrix.com) — Baker's calculation benches for dough hydration, batch scaling, bake scheduling, and recipe costing.
+- [MicroRadicle](https://microradicle.com) — Farm planning calculators, greenhouse math, feed rations, and a seed variety explorer.
+- [Saponis](https://saponis.app) — Costing and formulation benches for soap and candle makers.
+- [Weekend Atlas](https://myweekendatlas.com) — Trip and weekend route planning tools in the browser.
+
+## Principles
+
+- Buy once: one price, one time; no subscription rent.
+- Offline-first: desktop software runs locally on your machine with files you own.
+- No accounts, no telemetry, no third-party ad or tracking scripts.
+
+## Contact & Links
+
+- Website: https://www.ablepaine.com
+- Privacy Policy: https://www.ablepaine.com/privacy
+- Email: contact@ablepaine.com
+- X: https://x.com/AblePaineLLC
+- GitHub: https://github.com/AblePaine

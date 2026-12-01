@@ -1,0 +1,68 @@
+---
+const year = 2026;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">
+      <img
+        src="/assets/ablepaine-mark-reversed-mono.svg"
+        alt=""
+        width="28"
+        height="28"
+      />
+      <span>&copy; {year} AblePaine LLC</span>
+    </p>
+
+    <nav class="footer-links" aria-label="Footer links">
+      <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>
+      <a href="https://x.com/AblePaineLLC" rel="noopener noreferrer">@AblePaineLLC</a>
+      <a href="https://github.com/AblePaine" rel="noopener noreferrer">GitHub</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ap-ink);
+    color: var(--ap-on-ink);
+    border-top: 3px solid var(--ap-copper);
+    padding-block: var(--space-8);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+
+  .footer-links a {
+    color: var(--ap-on-ink-muted);
+    text-decoration: none;
+    font-size: var(--text-sm);
+  }
+
+  .footer-links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+</style>
