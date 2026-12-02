@@ -1,37 +1,32 @@
 # Project Status — `ablepaine.com`
 
-## Current Milestone: Step 2 Portfolio Hub (`m2.0`) — Complete
+## Current Milestone: Step 3 Final Studio Polish & Marketing Playbook (`m3.0`) — Complete
 - **Completed:** 2026-12-02
 - **Scope:**
-  - Added `src/components/home/FamiliesSection.astro` (`#families` — *"How Our Products Fit Together"*) on `src/pages/index.astro` between `ToolsLane` and `ManifestoStrip`, explaining the buy-once standalone philosophy, dedicated-site-per-product topology (*"Each product lives in its own house"*), dynamically rendered `PlotMy Ledger Family` and `Herd & Land Family` (non-upsell, zero price) cards from `suites.ts` + `products.ts`, and optional post-launch game add-on pack boundaries.
-  - Extracted `/support` visible FAQs into single-source `src/data/supportFaqs.ts` and created `src/data/studioJsonLd.ts` (`buildOrganizationJsonLd`, `buildWebsiteJsonLd`, `buildPortfolioItemListJsonLd`, `buildSupportFaqJsonLd`), re-exported cleanly via `src/data/jsonLd.ts`.
-  - Wired `BaseLayout.astro` to emit verified Open Graph & Twitter/X metadata (`og:image` pointing to `/assets/logo-site-primary-w1200.png`, `og:image:alt`, `twitter:card: summary_large_image`, `twitter:site: @AblePaineLLC`) and clean per-page JSON-LD (`Organization` + `WebSite` + `ItemList` on `/`; `Organization` + `FAQPage` on `/support`; `Organization` on `/manifesto`, `/terms`, `/privacy`).
-  - Upgraded `public/llms.txt` into a clean, machine-scannable hub-and-spoke studio index covering `AblePaine LLC`, hub-and-spoke topology, all 4 portfolio products, all 4 verified live Lane C tools (including DoughMatrix's structured JSON/MCP/`llms.txt` calculator interfaces), studio policies, and the 5 studio hub pages.
-  - Added `src/data/__tests__/step2.test.ts` validating all JSON-LD builders, `externalSiteLive` toggle behavior, HerdRow price omission, PlotMyCash Day-1 platform accuracy, `FAQPage` single-source parity, `og:image` disk existence, `public/llms.txt` completeness, and standing content/privacy guards.
-  - Kept strict portfolio-only boundaries intact (zero `/apps/*`, `/games/*`, or `/compare/*` routes; all 4 products remain `status: 'coming_soon'` and `externalSiteLive: false`).
+  - Added optional `noindex` robots `<meta>` support to `src/layouts/BaseLayout.astro` and shipped a Core Meld branded `src/pages/404.astro` inside `BaseLayout` with a plain-spoken hub-and-spoke explanation and responsive recovery links (`/`, `/#apps`, `/#games`, `/#tools`, `/support`).
+  - Added build-generated static `src/pages/catalog.json.ts` (`/catalog.json`) deriving `schemaVersion: '1.0'`, `studio`, `pages`, 2 locked `families`, 4 portfolio `products`, and 4 verified live `freeWebTools` directly from `suites.ts`, `products.ts`, and `engines.ts`, and linked `https://www.ablepaine.com/catalog.json` from `public/llms.txt`.
+  - Authored `docs/MARKETING_PLAYBOOK.md` (194 lines, `<= 320` cap) covering all 6 studio operating sections: hub-and-spoke funnel & shared Kit tag taxonomy, Lane C cross-link snippet & DoughMatrix agent-distribution rollout spec, monthly 30-min solo operating SOP (GSC Generative AI impression share + Umami + X), ready-to-copy Studio Welcome & reusable 3-email launch sequence templates, reusable Lane A/B launch checklists, and the 60-second studio launch sync SOP.
+  - Added `src/data/__tests__/step3.test.ts` validating `catalog.json.ts`'s `GET` handler & `buildStudioCatalog()`, `src/pages/404.astro`, `public/llms.txt`'s `/catalog.json` link, and `docs/MARKETING_PLAYBOOK.md` completeness, length, and locked copy compliance.
+  - Kept strict portfolio-only boundaries intact (zero `/apps/*`, `/games/*`, or `/compare/*` routes; all 4 products remain `status: 'coming_soon'` and `externalSiteLive: false`; zero third-party scripts).
 
-## Verification Results (`m2.0`)
+## Verification Results (`m3.0`)
 - `./scripts/verify.sh`: **PASS**
-  - `npx astro check`: **PASS** (32 files, 0 errors, 0 warnings, 0 hints)
-  - `npm test` (`vitest run`): **PASS** (4 test files, 33/33 tests passing including `step2.test.ts`)
-  - `npm run build` (`astro build`): **PASS** (5 static pages: `/`, `/manifesto`, `/privacy`, `/support`, `/terms` + `sitemap-index.xml`)
+  - `npx astro check`: **PASS** (35 files, 0 errors, 0 warnings, 0 hints)
+  - `npm test` (`vitest run`): **PASS** (5 test files, 39/39 tests passing including `step3.test.ts`)
+  - `npm run build` (`astro build`): **PASS** (6 static HTML pages including `dist/404.html`, plus `dist/catalog.json`, `sitemap-index.xml`, `robots.txt`, and `llms.txt`)
   - Source file length check (`src/`): **PASS** (max 301 lines in `src/pages/support.astro`; all files `<= 350` lines)
   - `localhost` scan on `src/`: **PASS** (0 warnings)
-- Built `dist/` audit: **PASS**
-  - All 5 pages verified with unique `<title>` and `<meta name="description">`, `https://www.ablepaine.com/...` canonical URLs, verified `og:image: https://www.ablepaine.com/assets/logo-site-primary-w1200.png` + `og:image:alt`, and `twitter:card: summary_large_image` + `@AblePaineLLC`.
-  - Valid parsed JSON-LD confirmed: `['Organization', 'WebSite', 'ItemList']` on `/`, `['Organization', 'FAQPage']` on `/support`, and `['Organization']` on `/manifesto`, `/terms`, and `/privacy`.
-  - Zero occurrences of `"Anti-Subscription"`, `"desktop app(s)"`, `"$79"`, excluded/unannounced titles, third-party font/tracker domains, or Umami script tags when env vars are unset.
+- Built `dist/` & Playbook audit: **PASS**
+  - `dist/catalog.json` parses cleanly (`schemaVersion: '1.0'`, 2 families, 4 products, 4 live Lane C tools; PlotMyCash Linux+Windows shipping / macOS `in_progress` / `$49` & `$39` / `externalSiteLive: false`; HerdRow `pricing: null`).
+  - `dist/404.html` renders inside `BaseLayout` with `<meta name="robots" content="noindex">`, official lockup header, footer, and recovery links (`/`, `/#apps`, `/#games`, `/#tools`, `/support`); `/404` excluded from `dist/sitemap-0.xml`.
+  - Forbidden-string & third-party domain scan across all 14 built/docs outputs (`dist/` + `docs/MARKETING_PLAYBOOK.md`): **0 hits**.
 - Live dev server (`http://100.81.87.117:5177/`): **PASS**
-  - HTTP `200` on `/`, `/manifesto`, `/support`, `/terms`, `/privacy`, `/llms.txt`, and `/assets/logo-site-primary-w1200.png`.
-  - HTTP `404` on `/apps/plotmycash` and `/games/breakers-reach`.
-  - Confirmed `id="families"` rendered on `/` and `"@type":"FAQPage"` rendered on `/support`.
-
-## Environment Notes
-- `AGENTS.md` is not present in the repository root.
-- `docs/PROMPT.md` and `scripts/verify.sh` were left untouched per workflow constraints.
-- Kit interest segment `kitTagId` fields in `src/data/newsletter.ts` remain `null` until populated from Kit; umbrella signups submit cleanly without invalid tag IDs.
+  - HTTP `404` with Core Meld branded 404 markup on `/apps/plotmycash` and `/nonexistent-page`.
+  - HTTP `200` (`Content-Type: application/json; charset=utf-8`) valid JSON on `/catalog.json`.
+  - HTTP `200` on `/` and `/llms.txt` (linking `https://www.ablepaine.com/catalog.json`).
 
 ## Prior Milestones
+- **Step 2 Portfolio Hub (`m2.0`) — Complete (2026-12-02):** Added `#families` (`FamiliesSection.astro`), `supportFaqs.ts`, `studioJsonLd.ts` (`Organization`, `WebSite`, `ItemList`, `FAQPage`), verified OG/Twitter metadata in `BaseLayout.astro`, hub-and-spoke `public/llms.txt`, and `step2.test.ts`.
 - **Step 0 Portfolio Topology Lock (`m0.1`) — Complete (2026-12-02):** Locked `ablepaine.com` strictly as the AblePaine LLC studio portfolio hub (removed internal `/apps/*` and `/games/*` routes, added `portfolioState.ts`, updated `llms.txt` and `support.astro`).
 - **Step 2 (`m2.0`) — Superseded by `m0.1` Topology Lock (2026-12-01):** Internal product pages were prototyped here before locking the dedicated-site-per-product topology (`plotmycash.com` spun off into its own project).
 - **Step 1 (`m1.0`) — Complete (2026-12-01):** Official Zilla Slab Bold PNG lockups, 3-lane Studio Home, segmented Kit form, `/manifesto`, `/support`, `/terms`, founder copy pass (`9c46915`).

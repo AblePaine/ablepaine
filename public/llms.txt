@@ -52,10 +52,11 @@
 - **Records-Only Software Boundary:** AblePaine applications and free calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
 - **Privacy & Zero Telemetry:** Open local files (SQLite, CSV, JSON, PDF, HTML), zero product telemetry, zero forced accounts, self-hosted website fonts, and zero third-party ad or tracking scripts.
 
-## Studio Pages
+## Studio Pages & Machine-Readable Index
 
 - Portfolio Home: https://www.ablepaine.com/
 - Studio Manifesto: https://www.ablepaine.com/manifesto
 - Studio Support & Install Verification: https://www.ablepaine.com/support
 - Terms & Refund Policy: https://www.ablepaine.com/terms
 - Privacy Policy: https://www.ablepaine.com/privacy
+- Machine-Readable Studio Catalog (JSON): https://www.ablepaine.com/catalog.json

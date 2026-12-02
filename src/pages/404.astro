@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildOrganizationJsonLd } from '../data/studioJsonLd';
+
+const notFoundJsonLd = [buildOrganizationJsonLd()];
+
+const recoveryLinks = [
+  {
+    label: 'Studio Home',
+    detail: 'Overview, manifesto, and launch list',
+    href: '/',
+    kind: 'home',
+  },
+  {
+    label: 'Applications',
+    detail: 'PlotMyCash and HerdRow',
+    href: '/#apps',
+    kind: 'apps',
+  },
+  {
+    label: 'Games',
+    detail: "Breaker's Reach and The Last Dynamo",
+    href: '/#games',
+    kind: 'games',
+  },
+  {
+    label: 'Free Web Tools',
+    detail: 'Four live calculators in the browser',
+    href: '/#tools',
+    kind: 'tools',
+  },
+  {
+    label: 'Support',
+    detail: 'Studio FAQ, contact, and install guides',
+    href: '/support',
+    kind: 'support',
+  },
+];
+---
+
+<BaseLayout
+  title="Page Not Found — AblePaine"
+  description="This page could not be found on ablepaine.com. Each launched AblePaine application and game lives on its own site, or the link may have moved."
+  canonicalPath="/404"
+  lane="core-meld"
+  noindex={true}
+  jsonLd={notFoundJsonLd}
+>
+  <section class="section not-found-band" aria-labelledby="not-found-heading">
+    <div class="container-narrow">
+      <div class="not-found-plate">
+        <div class="plate-header mono">
+          <span>ABLEPAINE STUDIO // HTTP 404</span>
+          <span>OFFLINE-FIRST · BUY-ONCE</span>
+        </div>
+
+        <div class="plate-body">
+          <p class="kicker">Error 404</p>
+          <h1 id="not-found-heading">Page not found</h1>
+          <p class="not-found-lede">
+            We could not find a page at that address. Each launched AblePaine application and game
+            lives on its own dedicated site, or the link you followed may have moved.
+          </p>
+          <p class="not-found-note">
+            Use one of the studio links below to head back to the portfolio hub, browse our live
+            free web tools, or reach studio support.
+          </p>
+
+          <nav class="recovery-grid" aria-label="Studio recovery links">
+            {
+              recoveryLinks.map((item) => (
+                <a class:list={['recovery-link', `recovery-${item.kind}`]} href={item.href}>
+                  <span class="recovery-title">{item.label}</span>
+                  <span class="recovery-detail mono">{item.detail} &rarr;</span>
+                </a>
+              ))
+            }
+          </nav>
+
+          <div class="not-found-actions">
+            <a class="btn btn-primary" href="/">Return to Studio Home</a>
+            <a class="btn btn-ghost" href="/support">Go to Support</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-band {
+    padding-block: var(--space-10) var(--space-12);
+  }
+
+  .not-found-plate {
+    background: var(--ap-surface);
+    border: var(--border-plate);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .plate-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.6rem var(--space-5);
+    background: var(--ap-ink);
+    color: var(--ap-on-ink);
+    border-bottom: 3px solid var(--ap-copper);
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+  }
+
+  .plate-body {
+    padding: var(--space-8) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .plate-body h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: 0;
+  }
+
+  .not-found-lede {
+    margin: 0;
+    color: var(--ap-charcoal);
+    font-size: var(--text-lg);
+    max-width: 40rem;
+  }
+
+  .not-found-note {
+    margin: 0;
+    color: var(--ap-muted);
+    font-size: var(--text-base);
+    max-width: 40rem;
+  }
+
+  .recovery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  .recovery-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--ap-border-strong);
+    border-top: 3px solid var(--ap-copper);
+    background: var(--ap-paper);
+    text-decoration: none;
+    transition: border-color 140ms ease, transform 140ms ease;
+    min-width: 0;
+  }
+
+  .recovery-link:hover {
+    border-color: var(--ap-rust);
+    transform: translateY(-1px);
+  }
+
+  .recovery-apps {
+    border-top-color: var(--ap-rust);
+  }
+
+  .recovery-games {
+    border-top-color: var(--ap-ink);
+  }
+
+  .recovery-home {
+    grid-column: 1 / -1;
+    border-top-color: var(--ap-rust);
+    background: var(--ap-surface-alt);
+  }
+
+  .recovery-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--ap-ink);
+  }
+
+  .recovery-detail {
+    font-size: var(--text-xs);
+    color: var(--ap-muted);
+    overflow-wrap: anywhere;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: var(--border-thin);
+  }
+
+  @media (max-width: 600px) {
+    .plate-body {
+      padding: var(--space-6) var(--space-4);
+    }
+
+    .recovery-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .recovery-home {
+      grid-column: auto;
+    }
+
+    .not-found-actions {
+      flex-direction: column;
+    }
+
+    .not-found-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
