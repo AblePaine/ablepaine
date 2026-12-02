@@ -1,104 +1,103 @@
-# Step 2 (Portfolio Hub) — Family Story, Studio JSON-LD, Open Graph Metadata & Hub-and-Spoke `llms.txt`
+# Step 3 (Final Studio Polish & Marketing Playbook) — Branded `404`, Static `/catalog.json` & `docs/MARKETING_PLAYBOOK.md`
 
 ## Objective
-Complete the studio-authority layer of **`ablepaine.com`** as the AblePaine LLC portfolio hub:
-1. Add a clear, honest **How Our Products Fit Together (`#families`)** section on `/` explaining AblePaine's buy-once family architecture and "each product lives in its own house" topology without promising unshipped products or release dates.
-2. Emit clean, valid **JSON-LD structured data** (`Organization`, `WebSite`, and `ItemList` on `/`; `FAQPage` on `/support`) so search engines and AI answer engines accurately map AblePaine LLC, its 4 public portfolio entries, and its 4 verified live free web tools.
-3. Polish **Open Graph & Twitter/X preview metadata** across all 5 studio pages using an existing verified brand image in `public/assets/`.
-4. Upgrade `public/llms.txt` into a clean, machine-scannable **hub-and-spoke studio index**.
+Bring **`ablepaine.com`** to 100% production launch readiness by shipping:
+1. A clean, brand-matched **`src/pages/404.astro`** inside `BaseLayout` so mistyped or legacy paths (like `/apps/plotmycash`) land gracefully with working links back to the portfolio lanes and `/support`.
+2. A build-generated static **`src/pages/catalog.json.ts`** endpoint (`/catalog.json`) derived directly from `src/data/products.ts`, `suites.ts`, and `engines.ts` — giving AI agents and sister AblePaine sites (`plotmycash.com`, Lane C engines) a zero-upkeep, machine-readable studio directory linked from `public/llms.txt`.
+3. The complete, solo-founder **Studio-Level Launch Marketing Playbook & Operating SOP** in **`docs/MARKETING_PLAYBOOK.md`**, tailored to the hub-and-spoke topology and ready to execute immediately without burnout.
 
-**Scope boundary:** Keep `ablepaine.com` strictly **portfolio-only**. Do **not** create `/apps/*`, `/games/*`, or `/compare/*` routes, checkout buttons, download/SHA-256 plates, or `plotmycash.com` redirects. Keep all 4 products at `status: 'coming_soon'` and `externalSiteLive: false`.
+**Scope boundary:** Keep `ablepaine.com` strictly **portfolio-only**. Do **not** create `/apps/*`, `/games/*`, or `/compare/*` routes, do **not** flip any product's `externalSiteLive` to `true`, and do **not** add any third-party scripts or runtime backend services.
 
 ---
 
 ## Hard Constraints (Non-Negotiable)
-
-### 1. Locked Founder Copy Rulings (Zero Regressions Across All Visible Copy, Meta Tags & JSON-LD)
-- **No `"Anti-Subscription"` headlines, titles, or principle names:** Keep `"Buy Once. Offline First. No Subscriptions."` and `"Buy Once — No Subscriptions."` Never reintroduce `"The Anti-Subscription Software Studio"`.
-- **Never write `"desktop apps"` in visitor-facing copy or metadata:** Label Lane A **"Applications"** everywhere; use **"applications"** and **"games"**. Cross-platform framing is computers today, mobile in the plan as each product is ready — no promises or dates.
-- **Keep headline data-ownership claim prominent:** *"We never collect or store your data. Your files live on your machine, and we never touch them."*
-- **Standing Content Rules:** Zero founder personal details, farm names, or location information anywhere. Zero references to how the studio's work is produced. Warm, concrete, plain nouns, zero SaaS buzzwords, zero hype, zero fake urgency.
-
-### 2. Honest Family Story & Catalog Boundaries
-- In the new `#families` section, explain the buy-once family philosophy cleanly using **only** locked public facts:
-  - Every application stands completely on its own — buy once, no bundle required, no account required.
-  - Explain how dedicated product sites work: each launched application and game gets its own domain with its own free tools, documentation, screenshots, and updates; `ablepaine.com` is the studio home connecting them.
-  - Highlight only the two existing public families from `src/data/suites.ts`:
-    - **PlotMy Ledger Family** (PlotMyCash — shared local-file ledger foundations; no unshipped sibling names or ship dates).
-    - **Herd & Land family** (HerdRow — plain family line, explicitly **not** a suite upsell, **no price**).
-  - Note simply that games may offer optional post-launch add-on packs — never bundled, never required to play — without promising unshipped DLC dates.
-- **Strictly excluded everywhere (copy, JSON-LD, `llms.txt`):** `Arc Frontier`, `KEEL`, `Hull Breach`, `NoteNest`, `PlotMySolar`, `PlotMyInvoice`, `PlotMyDay`, `Solo Field Service`, `Household Vault`, `HomeReel`, `ClearMyLikes`, `DocumentVault`, `Beach Finds`, and `$79`.
-
-### 3. Strict Privacy, Brand System & Workflow v2.3 Code Rules
-- Stay within locked **Core Meld** tokens (`#16233F`, `#232428`, `#A63D29`, `#B87333`, `#FAFCF8`), self-hosted fonts (`Zilla Slab`, `Libre Franklin`, `IBM Plex Mono`), official PNG lockups in `public/assets/`, and the optional first-party **Umami** env-var hook. **Zero** third-party scripts, fonts, or trackers.
-- Every file under `src/` MUST remain **<= 350 lines** (hard fail in `./scripts/verify.sh`).
-- Do **not** edit `docs/PROMPT.md` or `scripts/verify.sh`. Do **not** run `git push`. Update `docs/STATUS.md` when finished.
+1. **Locked Copy Rulings (Zero Regressions in `404.astro`, `/catalog.json`, `llms.txt`, and ALL public-facing copy templates in `docs/MARKETING_PLAYBOOK.md`):**
+   - Never use `"Anti-Subscription"` as a headline, title, or principle name → use `"Buy Once. Offline First. No Subscriptions."` and `"Buy Once — No Subscriptions."`
+   - Never write `"desktop apps"` in visitor-facing copy or templates → use **"applications"** and **"games"**; Lane A is **"Applications"**; Cross-Platform means computers today with mobile in the plan as each product is ready (no promises or dates).
+   - Keep *"We never collect or store your data. Your files live on your machine, and we never touch them."* prominent in public-facing templates and `/catalog.json` studio metadata.
+   - **Zero** founder personal details, farm names, or location information anywhere. **Zero** references to how the studio's work is produced. Warm, concrete, plain nouns, zero SaaS buzzwords, zero hype, zero fake urgency/countdowns.
+2. **Public Portfolio Boundaries (`404.astro`, `/catalog.json`, `llms.txt`):**
+   - Public outputs MUST include **only** the 4 locked portfolio products (`plotmycash`, `herdrow`, `breakers-reach`, `the-last-dynamo`), 2 locked families (`plotmy-ledger`, `herd-and-land`), and 4 verified live Lane C tools (`doughmatrix.com`, `microradicle.com`, `saponis.app`, `myweekendatlas.com`).
+   - Keep `herdrow.pricing: null` (zero `$79` anywhere), `plotmycash` Linux + Windows shipping and macOS `'in_progress'`, `externalSiteLive: false` on all 4 products, and zero unannounced/excluded product names (`Arc Frontier`, `KEEL`, `Hull Breach`, `NoteNest`, `PlotMySolar`, `PlotMyInvoice`, `PlotMyDay`, `Solo Field Service`, `Household Vault`, `HomeReel`, `ClearMyLikes`, `DocumentVault`, `Beach Finds`) in any built public file (`dist/`, `catalog.json`, `llms.txt`, `404.html`).
+   - Note: `docs/MARKETING_PLAYBOOK.md` is an **internal studio SOP** (not built into `dist/`), so it may reference the studio's internal workflow (Kit, Paddle, GSC, Umami, R2), while **every public-facing copy template inside it** MUST strictly follow all standing copy rules above.
+3. **Strict Privacy, Brand System & Workflow v2.3 Code Rules:**
+   - Self-hosted fonts only; optional first-party Umami hook in `BaseLayout.astro` untouched; zero third-party scripts or trackers.
+   - Every source file in `src/` MUST stay **<= 350 lines** (keep `docs/MARKETING_PLAYBOOK.md` crisp and scannable at **<= 320 lines** too).
+   - Do **not** edit `docs/PROMPT.md` or `scripts/verify.sh`. Do **not** run `git push`. Update `docs/STATUS.md` when finished.
 
 ---
 
 ## Deliverables
 
-### 1. Family & Dedicated-House Story Component (`src/components/home/FamiliesSection.astro`)
-- Place cleanly on `src/pages/index.astro` (id `families`, between the 3-Lane Directory and the Manifesto Strip — or integrated cleanly into the page rhythm) using Core Meld styling and crisp spec-plate accents.
-- Pull family cards dynamically from `src/data/suites.ts` + `src/data/products.ts` (avoid hardcoding duplicate copy).
-- Explain in warm, plain language:
-  1. **Each Product Lives in Its Own House:** Every launched application or game gets its own dedicated site for guides, FAQs, screenshots, and free tools — `ablepaine.com` is the studio hub tying the portfolio together.
-  2. **Shared Foundations, Zero Lock-In:** When applications share local-file foundations (like the *PlotMy Ledger Family*), each one still stands completely on its own — buy only what you need, own your files locally forever.
-  3. **Herd & Land Family:** Plain family line for HerdRow (rural & livestock tools — clearly not an upsell bundle, no price stated).
-- Keep mobile (`375px`) and desktop (`1280px`) layouts balanced with zero horizontal overflow.
+### 1. Branded 404 Page (`src/pages/404.astro`)
+- Render cleanly inside `BaseLayout.astro` (with `noindex` meta support if `BaseLayout` supports it, or clean `<meta name="robots" content="noindex" />` slot, preserving Core Meld styling, official header lockup, and footer).
+- Warm, plain-spoken message (*"Page not found"* — explaining briefly that each launched AblePaine application and game lives on its own site, or the link may have moved).
+- Clean recovery links: **Studio Home (`/`)**, **Applications (`/#apps`)**, **Games (`/#games`)**, **Free Web Tools (`/#tools`)**, and **Support (`/support`)**.
+- Responsive cleanly at `375px` mobile and `1280px` desktop with zero overflow.
 
-### 2. Shared FAQ Data & Studio JSON-LD Builders (`src/data/supportFaqs.ts`, `src/data/studioJsonLd.ts`)
-- Extract the visible studio FAQ items from `src/pages/support.astro` into a clean typed data module `src/data/supportFaqs.ts` so the visible `<details>` FAQs on `/support` and the `/support` `FAQPage` JSON-LD are guaranteed 100% identical (single source of truth).
-- Create `src/data/studioJsonLd.ts` exporting pure TypeScript builders:
-  - `buildOrganizationJsonLd()`: `Organization` schema for `AblePaine LLC` (`name: 'AblePaine'`, `legalName: 'AblePaine LLC'`, `url: 'https://www.ablepaine.com'`, `logo` pointing to the existing primary PNG lockup in `/assets/`, `email: 'mailto:contact@ablepaine.com'`, `sameAs: ['https://x.com/AblePaineLLC', 'https://github.com/AblePaine']`, plain-English studio description honoring all 3 Step 1 post-pass rulings).
-  - `buildWebsiteJsonLd()`: `WebSite` schema for `https://www.ablepaine.com`.
-  - `buildPortfolioItemListJsonLd(products, engines)`: `ItemList` schema cleanly listing:
-    - The 4 public portfolio entries (`PlotMyCash`, `HerdRow`, `Breaker's Reach`, `The Last Dynamo`) with honest descriptions, platform strings (PlotMyCash: Linux, Windows — never Day-1 macOS), and NO dead internal `/apps/*` or `/games/*` URLs (link only to `https://www.ablepaine.com/#apps` / `#games` while `externalSiteLive === false`, switching automatically to `externalSiteUrl` once `true`; omit `offers` price on HerdRow).
-    - The 4 verified live Lane C web tools (`DoughMatrix`, `MicroRadicle`, `Saponis`, `Weekend Atlas`) with their exact verified `https://` URLs.
-  - `buildSupportFaqJsonLd(faqs)`: `FAQPage` schema generated directly from `src/data/supportFaqs.ts`.
-- Wire `BaseLayout.astro` to accept an optional `jsonLd?: Record<string, unknown>[]` prop and render clean `<script type="application/ld+json">` tags in `<head>` using `set:html={JSON.stringify(item)}`.
-- Attach `[buildOrganizationJsonLd(), buildWebsiteJsonLd(), buildPortfolioItemListJsonLd(products, engines)]` to `src/pages/index.astro`, and `[buildOrganizationJsonLd(), buildSupportFaqJsonLd(supportFaqs)]` to `src/pages/support.astro` (and `buildOrganizationJsonLd()` cleanly on `/manifesto`, `/terms`, `/privacy` as appropriate).
+### 2. Static Machine-Readable Studio Catalog (`src/pages/catalog.json.ts`)
+- Export an Astro static `GET` endpoint (`export const GET: APIRoute = ...`) that builds `dist/catalog.json` (`Content-Type: application/json; charset=utf-8`) directly from `src/data/products.ts`, `src/data/suites.ts`, and `src/data/engines.ts` (zero duplicate hardcoded copy!).
+- Include clean top-level structure:
+  - `schemaVersion: '1.0'`
+  - `studio`: `{ name: 'AblePaine', legalName: 'AblePaine LLC', url: 'https://www.ablepaine.com', tagline: 'Buy Once. Offline First. No Subscriptions.', dataOwnership: 'We never collect or store your data. Your files live on your machine, and we never touch them.', contact: 'contact@ablepaine.com', social: { x: 'https://x.com/AblePaineLLC', github: 'https://github.com/AblePaine' }, policies: { refundDays: 30, fairVersioning: 'v1.x updates free forever; optional paid v2.0+ major upgrades never break v1.x.' }, topology: 'hub-and-spoke' }`
+  - `pages`: canonical URLs for `/`, `/manifesto`, `/support`, `/terms`, `/privacy`, `/llms.txt`
+  - `families`: mapped from `suites.ts`
+  - `products`: mapped from `products.ts` (including `slug`, `name`, `lane`, `status`, `suiteId`, `platforms`, `pricing`, `externalSiteUrl`, `externalSiteLive`, `summary`)
+  - `freeWebTools`: mapped from `engines.ts` (exact 4 verified live tools)
+- Update `public/llms.txt` to include a clean link to `https://www.ablepaine.com/catalog.json` under the Studio Pages / Machine-Readable Index section.
 
-### 3. Open Graph & Social Meta Polish (`src/layouts/BaseLayout.astro` + all 5 pages)
-- Inspect `public/assets/` and select an existing official horizontal lockup PNG (e.g., `logo-site-primary-w1200.png` or the exact existing filename) as the verified default `og:image` (`https://www.ablepaine.com/assets/<exact-filename>`).
-- Ensure `BaseLayout.astro` outputs complete, clean metadata on every page (`/`, `/manifesto`, `/support`, `/terms`, `/privacy`):
-  - Unique, ruling-compliant `<title>` and `<meta name="description">`
-  - `<link rel="canonical" href="https://www.ablepaine.com/..." />`
-  - `og:type`, `og:site_name` (`AblePaine`), `og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`
-  - `twitter:card` (`summary_large_image`), `twitter:site` (`@AblePaineLLC`), `twitter:title`, `twitter:description`, `twitter:image`
+### 3. Studio-Level Launch Marketing Playbook (`docs/MARKETING_PLAYBOOK.md`)
+Author a crisp, actionable, zero-fluff solo-founder operating manual (`<= 320 lines`) organized into **6 concrete sections**:
+1. **Hub-and-Spoke Funnel Architecture & Shared Kit Tag Taxonomy:**
+   - Diagram/flow showing how **Lane C free web tools** (`doughmatrix.com`, `microradicle.com`, `saponis.app`, `myweekendatlas.com`, and future engines) and **dedicated product sites** (`plotmycash.com` and successors) link back to `ablepaine.com` and funnel into AblePaine's **single shared Kit account**.
+   - Exact Kit tag taxonomy: `finance_business`, `ranch_rural`, `indie_games`, `all_releases` (plus per-product tags like `plotmycash` when each product site spins up), noting founder-side Kit tag ID creation as a pre-launch checklist item for `src/data/newsletter.ts`.
+   - Zero paid-ad burn traps, zero cold outreach, zero live chat.
+2. **Lane C Cross-Linking & Agent-Distribution Rollout Spec:**
+   - Ready-to-drop, non-intrusive **"Built by AblePaine"** footer/callout copy snippet for Lane C sites (obeying all locked copy rules — no `"Anti-Subscription"` headlines, `"applications"` not `"desktop apps"`, plain nouns, prominent data-ownership line).
+   - Step-by-step rollout checklist to replicate DoughMatrix's **agent-callable distribution layer** (structured JSON API + MCP tool manifest + `llms.txt`) across `microradicle.com`, `saponis.app`, `myweekendatlas.com`, and future free engines so AI agents can call AblePaine tools directly.
+3. **Monthly 30-Minute Solo Operating SOP (Zero-Burnout Cadence):**
+   - **Google Search Console Generative AI Report Monthly Audit (15 min/month):** Check AI clicks, CTR, query groups, and **impression share per query group** across `ablepaine.com`, dedicated product sites, and Lane C tools; record which query groups AblePaine wins vs. which competitor takes the AI answer; queue one concrete doc/FAQ/comparison update on the relevant product or engine site.
+   - **First-Party Umami Check (5 min/month):** Top organic/referral pages and funnel click-throughs — zero cookies, zero third-party scripts.
+   - **`@AblePaineLLC` X Weekly Cadence (10 min/week, drafts-first, zero spam):** 1 authentic build-in-public progress screenshot or plain-spoken buy-once principle note + optional helpful replies to genuine subscription-fatigue threads (never unsolicited pitch spam).
+4. **Studio Email Templates (Ready to Copy Into Kit):**
+   - **Studio Welcome Email** (sent immediately on signup): warm, plain-spoken welcome reinforcing `"Buy Once. Offline First. No Subscriptions."`, headline data ownership (*"We never collect or store your data. Your files live on your machine, and we never touch them."*), Fair Versioning (`v1.x` free forever), and the low-frequency promise.
+   - **Reusable 3-Email Product Launch Sequence Blueprint** (executed per product site when launching):
+     - Email 1: Launch Announcement + 5-Year Cost Math (plainly dated Founding Launch Rate, zero fake countdowns, 30-day no-questions-asked refund).
+     - Email 2: Concrete Walkthrough / Real Workflow Proof (how it solves the job offline with local files).
+     - Email 3: Final Day of Founding Launch Rate Reminder (calm, zero hype).
+5. **Reusable Per-Lane Launch Checklists (Studio-Level Reference):**
+   - **Lane A Applications Template** (executed in each app's dedicated site repo, e.g., `plotmycash.com`): dedicated domain + free browser-local workbench funnel, real screenshots + Help/FAQ, dated 5-Year TCO comparison page, Paddle Billing MoR + stateless Ed25519 offline key + Resend + Cloudflare R2 (`downloads.ablepaine.com/<slug>`) + SHA-256 + SmartScreen guide, app-side offline key-entry screen gate, and targeted organic community launch checklist (*Show HN*, relevant subreddits, niche forums).
+   - **Lane B Indie Games Template** (Breaker's Reach, The Last Dynamo): early Steam Coming Soon page for wishlist velocity, capsule/trailer checklist, Steam Deck verification angle, Steam Next Fest demo timing, and tactics/survival creator outreach.
+6. **60-Second Studio Launch Sync SOP (When a Dedicated Product Site Goes Live):**
+   - Exact checklist to flip a product live on `ablepaine.com` (e.g., when `plotmycash.com` launches): (1) confirm target domain returns HTTP 200 with matching pricing/platform claims, (2) set `externalSiteLive: true` and `status: 'live'` (or `'wishlist'` + `steamUrl` for games) in `src/data/products.ts`, (3) confirm Kit tag IDs in `src/data/newsletter.ts`, (4) update `public/llms.txt` status line, (5) run `./scripts/verify.sh` and push for Vercel production deploy, (6) spot-check `https://www.ablepaine.com` and `https://www.ablepaine.com/catalog.json`.
 
-### 4. Upgraded Hub-and-Spoke `public/llms.txt`
-- Refine `public/llms.txt` into a clean, scannable markdown directory covering:
-  - Studio overview (`AblePaine LLC`, `"Buy Once. Offline First. No Subscriptions."`, headline data-ownership claim, `contact@ablepaine.com`, `@AblePaineLLC`, `github.com/AblePaine`).
-  - **Hub-and-Spoke Site Topology:** Plainly states `www.ablepaine.com` is the studio portfolio hub, and each launched application or game hosts its own dedicated documentation, guides, and storefront domain.
-  - **Portfolio Applications & Games:** Accurate status for `PlotMyCash` (upcoming dedicated site `https://plotmycash.com`; Linux + Windows Day 1, macOS in progress; `$49` standard / `$39` Founding Launch Rate; 30-day no-questions-asked refund; PlotMy Ledger Family), `HerdRow` (in development; Herd & Land family; no price), `Breaker's Reach` (in development; sci-fi frontier co-op colony survival in MARA / Reef, offline-capable with P2P/LAN), and `The Last Dynamo` (in pre-production; Tesla-punk space-western turn-based grid tactics).
-  - **Free Web Tools (Live):** Exact 4 verified URLs (`https://doughmatrix.com` — noting its structured JSON/MCP/`llms.txt` agent-ready calculators, `https://microradicle.com`, `https://saponis.app`, `https://myweekendatlas.com`).
-  - **Studio Pages:** `/`, `/manifesto`, `/support`, `/terms`, `/privacy`.
-
-### 5. Automated Tests (`src/data/__tests__/step2.test.ts`)
-- Validate `buildOrganizationJsonLd`, `buildWebsiteJsonLd`, `buildPortfolioItemListJsonLd`, and `buildSupportFaqJsonLd` serialize to valid JSON with required schema.org `@context` and `@type` fields.
-- Assert `buildPortfolioItemListJsonLd` contains all 4 public products + 4 live Lane C tools, contains zero `/apps/` or `/games/` URLs, sets zero price on HerdRow, does not claim Day-1 macOS on PlotMyCash, and switches PlotMyCash's URL to `https://plotmycash.com` when cloned with `externalSiteLive: true`.
-- Assert the default `og:image` asset referenced in `BaseLayout.astro` exists on disk under `public/assets/`.
-- Assert zero excluded/unannounced product names (`NoteNest`, `Arc Frontier`, `KEEL`, `Hull Breach`, `PlotMySolar`, `PlotMyInvoice`, `Household Vault`, `Solo Field Service`), zero `$79`, zero `"Anti-Subscription"` headlines/principles, zero `"desktop app(s)"`, and zero third-party tracker/font domains across `src/` and `public/llms.txt`.
+### 4. Automated Verification Tests (`src/data/__tests__/step3.test.ts`)
+- Invoke `catalog.json.ts`'s `GET` handler (or its pure builder helper) and verify:
+  - Returns HTTP 200 with valid JSON (`schemaVersion`, `studio`, `families` length 2, `products` length 4, `freeWebTools` length 4).
+  - `plotmycash` lists Linux & Windows as shipping, macOS as `in_progress`, `externalSiteLive: false`; `herdrow.pricing === null`.
+  - Serialized JSON contains zero `"Anti-Subscription"`, zero `"desktop app"`, zero `$79`, zero excluded/unannounced product names, and zero third-party domains.
+- Assert `src/pages/404.astro` exists and contains links to `/`, `/#apps`, `/#games`, `/#tools`, and `/support`, with zero forbidden/excluded strings.
+- Assert `public/llms.txt` references `https://www.ablepaine.com/catalog.json`.
+- Assert `docs/MARKETING_PLAYBOOK.md` exists, stays `<= 350` lines, includes all 6 required sections, and its public copy snippets contain zero `"Anti-Subscription"` headlines or `"desktop app(s)"`.
 
 ---
 
 ## Acceptance Criteria
 - `./scripts/verify.sh` passes green in one command (`astro check`, `vitest run`, `astro build`, every `src/` file `<= 350` lines, clean localhost scan).
-- All 5 studio pages (`/`, `/manifesto`, `/support`, `/terms`, `/privacy`) build cleanly with valid JSON-LD, verified `og:image` asset URLs, and `https://www.ablepaine.com/...` canonicals.
-- `/` displays the new `#families` section cleanly across desktop and `375px` mobile with zero overflow or unshipped promises.
-- Portfolio-only boundaries remain intact (no `/apps/*` or `/games/*` routes, `externalSiteLive: false` on all 4 products).
+- `dist/404.html` and `dist/catalog.json` generate cleanly in the static build alongside all 5 studio pages, `sitemap-index.xml`, `robots.txt`, and `llms.txt`.
+- Navigating to any invalid URL on the dev server renders the Core Meld branded 404 page with working recovery links.
+- `docs/MARKETING_PLAYBOOK.md` is committed, concise, actionable, and 100% aligned with the hub-and-spoke topology and locked copy rulings.
 
 ---
 
 ## Pip Verification & Commit
-- Run `./scripts/verify.sh` (confirm 0 errors, all Vitest suites passing, max file `<= 350` lines, localhost scan clean).
-- Spot-check built `dist/index.html`, `dist/support/index.html`, and `public/llms.txt` for: (1) valid `Organization`/`WebSite`/`ItemList`/`FAQPage` JSON-LD, (2) verified `og:image` returning HTTP 200, (3) zero `"Anti-Subscription"`, `"desktop app"`, `$79`, excluded/unannounced product names, or third-party domains.
-- Confirm dev server live on `http://100.81.87.117:5177/`, update `docs/CODEBASE_MAP.md` & `docs/STATUS.md`, and commit with: `feat(m2.0): add portfolio family story, studio JSON-LD, OG metadata, and hub-and-spoke llms.txt`.
+- Run `./scripts/verify.sh` (confirm 0 errors, all Vitest suites passing including `step3.test.ts`, max file `<= 350` lines, localhost scan clean).
+- Spot-check built `dist/404.html`, `dist/catalog.json`, `public/llms.txt`, and `docs/MARKETING_PLAYBOOK.md` for valid JSON, zero third-party domains, zero excluded/unannounced names in public outputs, and zero `"Anti-Subscription"` / `"desktop app"` regressions.
+- Confirm dev server live on `http://100.81.87.117:5177/`, update `docs/CODEBASE_MAP.md` & `docs/STATUS.md`, and commit with: `feat(m3.0): add branded 404 page, static /catalog.json agent endpoint, and studio marketing playbook`.
 
 ## Pip Test Round Checklist
-1. **Family & Hub Story section on `/`:** Open `http://100.81.87.117:5177/` at desktop (`1280px`) and mobile (`375px`) → The new *"How Our Products Fit Together"* (`#families`) section renders cleanly in Core Meld styling with zero horizontal overflow, explains the buy-once family model and dedicated-site topology plainly, references only the locked public families (*PlotMy Ledger Family* and *Herd & Land family* as a non-upsell family line), and mentions zero unannounced/excluded products or ship dates.
-2. **Studio JSON-LD structured data on `/` and `/support`:** Inspect `<script type="application/ld+json">` tags in rendered HTML on `/` and `/support` → `/` outputs valid JSON-LD containing `Organization` (`AblePaine LLC`, `https://www.ablepaine.com`, `contact@ablepaine.com`), `WebSite`, and `ItemList` (4 public portfolio products + 4 verified live Lane C tools, zero `/apps/*` or `/games/*` internal URLs, zero HerdRow price); `/support` outputs valid `FAQPage` JSON-LD matching its visible `<details>` FAQs.
-3. **Open Graph & social metadata with verified existing asset:** Inspect `<head>` meta tags across all 5 built pages (`/`, `/manifesto`, `/support`, `/terms`, `/privacy`) → Each page includes unique `og:title`, `og:description`, `og:url` (`https://www.ablepaine.com/...`), `og:image` pointing to a real file in `public/assets/` returning HTTP 200, and `twitter:card`; zero stale `"Anti-Subscription"` or `"desktop app(s)"` phrasing in any title or meta tag.
-4. **Hub-and-spoke `llms.txt` & portfolio-only boundaries:** Fetch `/llms.txt` and check routes `/apps/plotmycash` and `/games/breakers-reach` → `/llms.txt` clearly describes `ablepaine.com` as the studio portfolio hub, notes `plotmycash.com` as PlotMyCash's upcoming dedicated home, lists all 4 verified live Lane C tools (including DoughMatrix's structured JSON/MCP/`llms.txt` interface), and omits excluded titles; `/apps/plotmycash` and `/games/breakers-reach` still return 404.
-5. **Privacy, single-command verify & zero regressions:** Confirm `./scripts/verify.sh` passes green (0 `astro check` errors, all Vitest suites passing including `step2.test.ts`, every `src/` file `<= 350` lines), zero third-party network calls load on `/` or `/support`, Umami remains cleanly omitted with env unset, and all 4 products remain `externalSiteLive: false` linking safely to `#newsletter`.
+1. **Branded 404 page on invalid routes:** Open `http://100.81.87.117:5177/apps/plotmycash` and `http://100.81.87.117:5177/nonexistent-page` at desktop (`1280px`) and mobile (`375px`) → Both return HTTP 404 rendered inside AblePaine's Core Meld `BaseLayout` (official lockup header, footer, zero horizontal overflow) with working recovery links to `/`, `/#apps`, `/#games`, `/#tools`, and `/support`.
+2. **Static `/catalog.json` endpoint & `llms.txt` reference:** Fetch `http://100.81.87.117:5177/catalog.json` and `/llms.txt` → `/catalog.json` returns HTTP 200 valid `application/json` containing studio metadata, 2 locked families, 4 public portfolio products (`plotmycash` with Linux+Windows shipping / macOS in progress / `$49` & `$39` / `externalSiteLive: false`; `herdrow` with `pricing: null`; `breakers-reach`; `the-last-dynamo`), and 4 verified live Lane C engines; `/llms.txt` links to `https://www.ablepaine.com/catalog.json`.
+3. **Studio Marketing Playbook completeness (`docs/MARKETING_PLAYBOOK.md`):** Inspect `docs/MARKETING_PLAYBOOK.md` → Contains all 6 required sections (Hub-and-Spoke Funnel & Kit Tag Taxonomy, Lane C Cross-Link & DoughMatrix Agent-Layer Rollout Spec, Monthly 30-Min GSC Generative AI Impression-Share SOP, Studio Welcome & Reusable 3-Email Launch Templates, Reusable Lane A/B Launch Checklists, and the 60-Second Studio Launch Sync SOP) and stays concise (`<= 350` lines).
+4. **Strict copy-ruling & hygiene compliance across all new files:** Confirm `./scripts/verify.sh` passes green (including `step3.test.ts`) → Zero occurrences of `"Anti-Subscription"` headlines/principles, `"desktop app(s)"`, `$79`, farm/location details, excluded/unannounced product names in public outputs (`dist/`, `catalog.json`, `llms.txt`, `404`), or third-party tracker/font domains.
+5. **Production deploy readiness check:** Inspect `.env.example`, `dist/404.html`, `dist/catalog.json`, and `vercel.json` → `dist/` contains clean static `404.html`, `catalog.json`, `sitemap-index.xml`, `robots.txt`, and `llms.txt`; `.env.example` documents `PUBLIC_UMAMI_SRC` and `PUBLIC_UMAMI_WEBSITE_ID`; zero third-party network calls load in the browser.
