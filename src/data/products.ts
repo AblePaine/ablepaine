@@ -1,4 +1,3 @@
-import { productDetails } from './productDetails';
 import type { Product } from './types';
 
 export const products: readonly Product[] = [
@@ -34,12 +33,9 @@ export const products: readonly Product[] = [
       foundingEndsDate: null,
       refundDays: 30,
     },
-    checkout: {
-      provider: 'paddle',
-      priceId: null,
-      downloadBaseUrl: 'https://downloads.ablepaine.com/plotmycash',
-    },
-    ...productDetails.plotmycash,
+    externalSiteUrl: 'https://plotmycash.com',
+    externalSiteLive: false,
+    steamUrl: null,
   },
   {
     slug: 'herdrow',
@@ -66,12 +62,9 @@ export const products: readonly Product[] = [
       { os: 'windows', status: 'in_progress', label: 'Windows' },
     ],
     pricing: null,
-    checkout: {
-      provider: 'paddle',
-      priceId: null,
-      downloadBaseUrl: 'https://downloads.ablepaine.com/herdrow',
-    },
-    ...productDetails.herdrow,
+    externalSiteUrl: null,
+    externalSiteLive: false,
+    steamUrl: null,
   },
   {
     slug: 'breakers-reach',
@@ -98,8 +91,9 @@ export const products: readonly Product[] = [
       { os: 'windows', status: 'in_progress', label: 'Windows' },
     ],
     pricing: null,
-    checkout: null,
-    ...productDetails['breakers-reach'],
+    externalSiteUrl: null,
+    externalSiteLive: false,
+    steamUrl: null,
   },
   {
     slug: 'the-last-dynamo',
@@ -122,15 +116,12 @@ export const products: readonly Product[] = [
     ],
     platforms: [],
     pricing: null,
-    checkout: null,
-    ...productDetails['the-last-dynamo'],
+    externalSiteUrl: null,
+    externalSiteLive: false,
+    steamUrl: null,
   },
 ] as const;
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((product) => product.slug === slug);
-}
-
-export function getProductCanonicalPath(product: Pick<Product, 'lane' | 'slug'>): string {
-  return `/${product.lane}/${product.slug}`;
 }

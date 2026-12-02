@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const port = Number(process.env.PORT) || 4321;
+const port = Number(process.env.PORT) || 5177;
 
 export default defineConfig({
   site: 'https://www.ablepaine.com',

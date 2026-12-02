@@ -70,10 +70,12 @@ describe('AblePaine data catalog integrity', () => {
       if (product.suiteId !== null) {
         expect(suiteIds.has(product.suiteId)).toBe(true);
       }
-      if (product.checkout?.downloadBaseUrl) {
-        expect(product.checkout.downloadBaseUrl.startsWith('https://downloads.ablepaine.com/')).toBe(
-          true
-        );
+      if (product.externalSiteUrl !== null) {
+        expect(product.externalSiteUrl.startsWith('https://')).toBe(true);
+      }
+      expect(product.externalSiteLive).toBe(false);
+      if (product.steamUrl !== null) {
+        expect(product.steamUrl.startsWith('https://')).toBe(true);
       }
     }
 

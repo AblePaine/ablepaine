@@ -1,10 +1,15 @@
 ---
 import CatalogCard from '../CatalogCard.astro';
+import { getPortfolioCardAction } from '../../data/portfolioState';
 import { products } from '../../data/products';
 
-const appProducts = products
+const appCards = products
   .filter((product) => product.lane === 'apps')
-  .sort((a, b) => a.featuredOrder - b.featuredOrder);
+  .sort((a, b) => a.featuredOrder - b.featuredOrder)
+  .map((product) => ({
+    product,
+    action: getPortfolioCardAction(product),
+  }));
 ---
 
 <section id="apps" class="section apps-lane" data-lane="core-meld" aria-labelledby="apps-heading">
@@ -17,7 +22,7 @@ const appProducts = products
     </p>
 
     <div class="apps-grid">
-      {appProducts.map((product) => <CatalogCard product={product} />)}
+      {appCards.map(({ product, action }) => <CatalogCard product={product} action={action} />)}
     </div>
   </div>
 </section>

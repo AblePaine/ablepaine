@@ -5,7 +5,7 @@ const faqs = [
   {
     question: 'How do buy-once updates work without an AblePaine account?',
     answer:
-      'Every direct release is hosted at downloads.ablepaine.com alongside its release notes and SHA-256 checksums. You use your purchase receipt link to grab v1.x point updates whenever you want — no studio login, no updater daemon, and no subscription portal.',
+      'Every direct release ships on its own product site alongside release notes and SHA-256 checksums. You use your purchase receipt link to grab v1.x point updates whenever you want — no studio login, no updater daemon, and no subscription portal.',
   },
   {
     question: 'Does offline license verification ever phone home?',
@@ -48,19 +48,20 @@ const checksumCommands = [
 >
   <article class="section">
     <div class="container-narrow doc-shell">
-      <p class="kicker">Support &amp; Trust</p>
+      <p class="kicker">Studio Support &amp; Trust</p>
       <h1>Straight answers, zero hoops.</h1>
       <p class="doc-lede">
-        Clear self-serve guides for installing, verifying, updating, and backing up AblePaine
-        software &mdash; backed by direct human email when you need help.
+        Studio-level FAQs, general install verification guides, and direct human email for
+        licensing, refunds, and general AblePaine questions.
       </p>
 
       <aside class="expectation-box" aria-label="How AblePaine support works">
-        <p class="expectation-tag mono">SUPPORT BOUNDARY</p>
-        <h2>Self-serve guides + async email only</h2>
+        <p class="expectation-tag mono">STUDIO SUPPORT BOUNDARY</p>
+        <h2>Dedicated product sites + async studio email</h2>
         <p>
-          Need a hand, a lost download link, or a refund? Write to{' '}
-          <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>. We run{' '}
+          Each launched AblePaine application and game hosts its own dedicated help, FAQ, and
+          guides on its own site; general studio questions, refunds, and license help reach us via
+          async email at <a href="mailto:contact@ablepaine.com">contact@ablepaine.com</a>. We run{' '}
           <strong>zero live chat, zero phone trees, and zero chatbots</strong> &mdash; every
           message goes to a real human asynchronously.
         </p>
@@ -90,8 +91,8 @@ const checksumCommands = [
           new code-signing certificates or Apple notarization reputation finish building up. That
           warning means your OS hasn&rsquo;t seen many downloads of the binary yet &mdash; not
           that the file is unsafe. Before running any installer, we encourage you to verify its
-          SHA-256 checksum against the published <code>SHA256SUMS.txt</code> on{' '}
-          <code>downloads.ablepaine.com</code>.
+          SHA-256 checksum against the published <code>SHA256SUMS.txt</code> provided on that
+          product&rsquo;s release page.
         </p>
 
         <div class="os-guides">

@@ -1,15 +1,17 @@
 ---
+import { getPortfolioCardAction, type PortfolioCardAction } from '../data/portfolioState';
 import { getSuiteById } from '../data/suites';
 import type { Product } from '../data/types';
 
 interface Props {
   product: Product;
+  action?: PortfolioCardAction;
 }
 
-const { product } = Astro.props;
+const { product, action } = Astro.props;
 const suite = getSuiteById(product.suiteId);
 const isTypographicSpec = product.visualTreatment === 'typographic_spec_card';
-const productHref = `/${product.lane}/${product.slug}`;
+const cardAction = action ?? getPortfolioCardAction(product);
 
 const familyLine =
   product.suiteId === 'plotmy-ledger'
@@ -58,7 +60,17 @@ const familyLine =
     )
   }
 
-  <h3><a href={productHref}>{product.name}</a></h3>
+  <h3>
+    {
+      cardAction.isExternal ? (
+        <a href={cardAction.href} target="_blank" rel="noopener noreferrer">
+          {product.name}
+        </a>
+      ) : (
+        product.name
+      )
+    }
+  </h3>
   <p class="card-tagline">{product.tagline}</p>
   <p class="card-summary">{product.summary}</p>
 
@@ -105,9 +117,17 @@ const familyLine =
       )
     }
 
-    <a class="card-cta" href={productHref}>
-      Explore {product.name} <span aria-hidden="true">&rarr;</span>
-    </a>
+    <div class="card-action-row">
+      {cardAction.note && <span class="card-site-note mono">{cardAction.note}</span>}
+      <a
+        class="card-cta"
+        href={cardAction.href}
+        target={cardAction.isExternal ? '_blank' : undefined}
+        rel={cardAction.isExternal ? 'noopener noreferrer' : undefined}
+      >
+        {cardAction.label}
+      </a>
+    </div>
   </div>
 </article>
 
@@ -230,8 +250,20 @@ const familyLine =
     color: var(--skin-text);
   }
 
+  .card-action-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .card-site-note {
+    font-size: var(--text-xs);
+    color: var(--skin-muted);
+  }
+
   .card-cta {
-    align-self: flex-start;
     font-weight: 700;
     font-size: var(--text-sm);
     text-decoration: none;

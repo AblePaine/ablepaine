@@ -1,18 +1,23 @@
 # AblePaine
 
-> AblePaine (AblePaine LLC) is an independent software and game studio building buy-once, offline-first applications, indie games, and free browser tools. No accounts, no subscriptions, no telemetry — and we never collect or store your data.
+> `ablepaine.com` (`https://www.ablepaine.com/`) is the **AblePaine LLC studio portfolio hub** — an independent software and game studio building buy-once, offline-first applications, indie games, and free browser tools. Each launched product lives in its own house on its own dedicated site, linked from this studio hub once live. No accounts, no subscriptions, no telemetry — we never collect or store your data. Your files live on your machine, and we never touch them.
+
+## Portfolio Topology
+
+- `https://www.ablepaine.com/` hosts the AblePaine LLC studio manifesto, 3-lane catalog summaries, segmented launch newsletter, and studio-level support, terms, refund policy, and privacy pages.
+- Each launched application and game hosts its own dedicated product site, help guides, checkout, and release downloads (for example, `https://plotmycash.com` is the upcoming dedicated home for PlotMyCash).
 
 ## Lane A — Applications (Coming Soon)
 
-- **[PlotMyCash](https://www.ablepaine.com/apps/plotmycash)** (Launching First — PlotMy Ledger Family): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund. We never collect or store your data.
-- **[HerdRow](https://www.ablepaine.com/apps/herdrow)** (In Development — Herd & Land family): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced. We never collect or store your data.
+- **PlotMyCash** (Launching First — PlotMy Ledger Family; upcoming dedicated site: `https://plotmycash.com`, pre-launch): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows shipping Day 1 (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund. We never collect or store your data.
+- **HerdRow** (In Development — Herd & Land family; dedicated site coming soon): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced. We never collect or store your data.
 
 ## Lane B — Indie Games (Coming Soon)
 
-- **[Breaker's Reach](https://www.ablepaine.com/games/breakers-reach)** (In Active Development): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. 100% offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers, no forced accounts.
-- **[The Last Dynamo](https://www.ablepaine.com/games/the-last-dynamo)** (In Pre-Production): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier. 100% offline-capable; no artwork or release date announced.
+- **Breaker's Reach** (In Active Development; dedicated site coming soon): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. 100% offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers, no forced accounts.
+- **The Last Dynamo** (In Pre-Production; dedicated site coming soon): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier. 100% offline-capable; no artwork or release date announced.
 
-## Lane C — Free Web Tools (Live, No Account)
+## Lane C — Free Web Tools (Live Today, No Account)
 
 - [DoughMatrix](https://doughmatrix.com) — Baking calculators for dough hydration, batch scaling, bake scheduling, and recipe costing.
 - [MicroRadicle](https://microradicle.com) — Small-farm planning calculators, greenhouse math, feed rations, and a 3,000-variety seed explorer.
@@ -26,15 +31,11 @@
 - **Records-Only Software Boundary:** AblePaine applications and calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
 - **Privacy & Offline-First:** Open local files (SQLite, CSV, JSON, PDF, HTML), zero product telemetry, zero forced accounts, self-hosted website fonts, and no third-party ad/tracker scripts.
 
-## Pages & Contact
+## Studio Hub Pages & Contact
 
-- Home: https://www.ablepaine.com/
-- PlotMyCash: https://www.ablepaine.com/apps/plotmycash
-- HerdRow: https://www.ablepaine.com/apps/herdrow
-- Breaker's Reach: https://www.ablepaine.com/games/breakers-reach
-- The Last Dynamo: https://www.ablepaine.com/games/the-last-dynamo
+- Portfolio Home: https://www.ablepaine.com/
 - Manifesto: https://www.ablepaine.com/manifesto
-- Support & Install Verification: https://www.ablepaine.com/support
+- Studio Support & Install Verification: https://www.ablepaine.com/support
 - Terms & Refund Policy: https://www.ablepaine.com/terms
 - Privacy Policy: https://www.ablepaine.com/privacy
 - Email: contact@ablepaine.com

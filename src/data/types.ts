@@ -16,42 +16,10 @@ export type PlatformOs = 'linux' | 'windows' | 'macos';
 
 export type PlatformStatus = 'shipping' | 'in_progress' | 'planned';
 
-export type ProductKitSegmentKey = 'finance_business' | 'ranch_rural' | 'indie_games';
-
 export interface PlatformTarget {
   os: PlatformOs;
   status: PlatformStatus;
   label: string;
-}
-
-export interface DownloadSpec {
-  platform: PlatformOs;
-  filename: string;
-  url: `https://downloads.ablepaine.com/${string}`;
-  sha256: string;
-}
-
-export interface ReleaseDownload {
-  os: string;
-  filename: string;
-  sha256: string | null;
-}
-
-export interface ProductRelease {
-  version: string | null;
-  downloadBaseUrl: `https://downloads.ablepaine.com/${string}` | null;
-  downloads: readonly ReleaseDownload[];
-}
-
-export interface ProductFaq {
-  question: string;
-  answer: string;
-}
-
-export interface ProductScreenshot {
-  src: string;
-  alt: string;
-  caption?: string;
 }
 
 export interface PricingSpec {
@@ -62,12 +30,6 @@ export interface PricingSpec {
   refundDays: number;
 }
 
-export interface CheckoutSpec {
-  provider: 'paddle' | 'steam' | 'itch' | null;
-  priceId: string | null;
-  downloadBaseUrl: `https://downloads.ablepaine.com/${string}` | null;
-}
-
 export interface Suite {
   id: string;
   name: string;
@@ -75,19 +37,7 @@ export interface Suite {
   isSuiteUpsell: boolean;
 }
 
-export interface ProductDetailFields {
-  dataOwnershipNote: string;
-  included: readonly string[];
-  refuseToAdd: readonly string[];
-  faqs: readonly ProductFaq[];
-  recordsOnlyNotice?: string;
-  kitSegmentKey: ProductKitSegmentKey;
-  release: ProductRelease;
-  steamUrl?: string | null;
-  screenshot?: ProductScreenshot | null;
-}
-
-export interface Product extends ProductDetailFields {
+export interface Product {
   slug: string;
   name: string;
   lane: ProductLane;
@@ -104,8 +54,9 @@ export interface Product extends ProductDetailFields {
   refusesToAdd?: string;
   platforms: readonly PlatformTarget[];
   pricing: PricingSpec | null;
-  checkout: CheckoutSpec | null;
-  downloads?: readonly DownloadSpec[];
+  externalSiteUrl: string | null;
+  externalSiteLive: boolean;
+  steamUrl: string | null;
 }
 
 export interface WebEngine {
