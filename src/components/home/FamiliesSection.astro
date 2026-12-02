@@ -1,0 +1,264 @@
+---
+import { products } from '../../data/products';
+import { suites } from '../../data/suites';
+
+const familyCards = suites.map((suite) => ({
+  suite,
+  members: products.filter((product) => product.suiteId === suite.id),
+  note:
+    suite.id === 'plotmy-ledger'
+      ? 'Shared local-file ledger foundations with zero lock-in — buy only what you need, own your files locally forever, no bundle required.'
+      : 'A plain family line for rural and livestock tools — never a bundle or suite upsell, bought individually when ready.',
+}));
+---
+
+<section id="families" class="section families-section" aria-labelledby="families-heading">
+  <div class="container">
+    <p class="kicker">Studio Architecture // Buy-Once Families</p>
+    <h2 id="families-heading" class="section-title">How Our Products Fit Together</h2>
+    <p class="section-lede">
+      Every AblePaine application stands completely on its own &mdash; buy once, no bundle required,
+      and no account required. Cross-platform software for computers today, with mobile in the plan
+      as each product is ready.
+    </p>
+
+    <div class="house-plate" role="region" aria-label="Dedicated product sites topology">
+      <div class="house-plate-bar mono">
+        <span>HUB &amp; DEDICATED SITES</span>
+        <span>EACH PRODUCT LIVES IN ITS OWN HOUSE</span>
+      </div>
+      <div class="house-plate-body">
+        <h3>Each product lives in its own house</h3>
+        <p>
+          <strong>ablepaine.com</strong> is the studio home tying our portfolio together. Once an
+          application or game launches, it gets its own dedicated domain for guides, FAQs,
+          screenshots, free tools, and updates &mdash; so you never have to dig through unrelated
+          products to find help for the one you use.
+        </p>
+      </div>
+    </div>
+
+    <div class="families-grid">
+      {
+        familyCards.map(({ suite, members, note }) => (
+          <article class="family-card" data-suite={suite.id}>
+            <div class="family-card-head">
+              <span class="family-tag mono">
+                {suite.isSuiteUpsell ? 'Bundle' : 'Buy-Once Family · No Upsell'}
+              </span>
+            </div>
+            <h3>{suite.name}</h3>
+            <p class="family-summary">{suite.summary}</p>
+            <p class="family-note">{note}</p>
+
+            {members.length > 0 && (
+              <div class="family-members">
+                <p class="members-label mono">Current portfolio {members.length === 1 ? 'entry' : 'entries'}</p>
+                <ul class="members-list">
+                  {members.map((member) => (
+                    <li>
+                      <strong>{member.name}</strong>
+                      <span class="member-badge mono">{member.badge}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <aside class="games-addon-note" aria-label="Games and optional add-on packs">
+      <p class="mono addon-kicker">INDIE GAMES // NO FORCED BUNDLES</p>
+      <p>
+        Our indie games stand completely on their own too. After launch, games may offer optional
+        add-on packs &mdash; never bundled, never required to play, and never gating the base game
+        you already bought.
+      </p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .families-section {
+    background: var(--ap-paper);
+    border-bottom: var(--border-thin);
+  }
+
+  .house-plate {
+    background: var(--ap-surface);
+    border: var(--border-plate);
+    border-top: 4px solid var(--ap-copper);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-bottom: var(--space-6);
+    box-shadow: var(--shadow-card);
+  }
+
+  .house-plate-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding: 0.5rem var(--space-5);
+    background: var(--ap-ink);
+    color: var(--ap-on-ink);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+  }
+
+  .house-plate-body {
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .house-plate-body h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .house-plate-body p {
+    margin: 0;
+    color: var(--ap-charcoal);
+    max-width: 56rem;
+  }
+
+  .families-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .family-card {
+    background: var(--ap-surface);
+    border: 1px solid var(--ap-border-strong);
+    border-top: 3px solid var(--ap-ink);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    box-shadow: var(--shadow-card);
+    min-width: 0;
+  }
+
+  .family-card[data-suite='plotmy-ledger'] {
+    border-top-color: var(--ap-copper);
+  }
+
+  .family-card[data-suite='herd-and-land'] {
+    border-top-color: var(--ap-rust);
+  }
+
+  .family-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .family-tag {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ap-copper);
+  }
+
+  .family-card[data-suite='herd-and-land'] .family-tag {
+    color: var(--ap-rust);
+  }
+
+  .family-card h3 {
+    font-size: var(--text-xl);
+    margin: 0;
+  }
+
+  .family-summary {
+    margin: 0;
+    color: var(--ap-charcoal);
+    font-weight: 500;
+    font-size: 0.96rem;
+  }
+
+  .family-note {
+    margin: 0;
+    color: var(--ap-muted);
+    font-size: var(--text-sm);
+  }
+
+  .family-members {
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--ap-border);
+  }
+
+  .members-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ap-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .members-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .members-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--ap-ink);
+  }
+
+  .member-badge {
+    font-size: var(--text-xs);
+    padding: 0.16rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--ap-surface-alt);
+    color: var(--ap-charcoal);
+    border: 1px solid var(--ap-border);
+  }
+
+  .games-addon-note {
+    background: var(--ap-surface-alt);
+    border: 1px solid var(--ap-border);
+    border-left: 4px solid var(--ap-ink);
+    border-radius: var(--radius-md);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .addon-kicker {
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: var(--ap-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .games-addon-note p:last-child {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ap-charcoal);
+  }
+
+  @media (max-width: 520px) {
+    .house-plate-body,
+    .family-card {
+      padding: var(--space-5) var(--space-4);
+    }
+
+    .families-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

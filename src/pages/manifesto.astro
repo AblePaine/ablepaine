@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildOrganizationJsonLd } from '../data/studioJsonLd';
+
+const manifestoJsonLd = [buildOrganizationJsonLd()];
 
 const doctrine = [
   {
@@ -58,6 +61,7 @@ const versionRows = [
   description="The AblePaine Manifesto: buy-once software, offline local-first files, zero forced accounts, cross-platform applications, and our Fair Versioning Policy."
   canonicalPath="/manifesto"
   lane="core-meld"
+  jsonLd={manifestoJsonLd}
 >
   <article class="section">
     <div class="container-narrow doc-shell">

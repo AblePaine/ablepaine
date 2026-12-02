@@ -4,8 +4,22 @@ import HeroSpecPlate from '../components/home/HeroSpecPlate.astro';
 import AppsLane from '../components/home/AppsLane.astro';
 import GamesLane from '../components/home/GamesLane.astro';
 import ToolsLane from '../components/home/ToolsLane.astro';
+import FamiliesSection from '../components/home/FamiliesSection.astro';
 import ManifestoStrip from '../components/home/ManifestoStrip.astro';
 import NewsletterForm from '../components/NewsletterForm.astro';
+import { engines } from '../data/engines';
+import { products } from '../data/products';
+import {
+  buildOrganizationJsonLd,
+  buildPortfolioItemListJsonLd,
+  buildWebsiteJsonLd,
+} from '../data/studioJsonLd';
+
+const homeJsonLd = [
+  buildOrganizationJsonLd(),
+  buildWebsiteJsonLd(),
+  buildPortfolioItemListJsonLd(products, engines),
+];
 ---
 
 <BaseLayout
@@ -13,11 +27,13 @@ import NewsletterForm from '../components/NewsletterForm.astro';
   description="AblePaine builds buy-once, offline-first applications, indie games, and free browser tools. No accounts, no subscriptions, and we never collect or store your data."
   canonicalPath="/"
   lane="core-meld"
+  jsonLd={homeJsonLd}
 >
   <HeroSpecPlate />
   <AppsLane />
   <GamesLane />
   <ToolsLane />
+  <FamiliesSection />
   <ManifestoStrip />
 
   <section id="newsletter" class="section newsletter-band" aria-labelledby="newsletter-heading">

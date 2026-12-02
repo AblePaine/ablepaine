@@ -133,7 +133,7 @@ describe('Portfolio catalog lock & schema boundaries', () => {
     const org = buildOrganizationJsonLd();
     expect(org['@type']).toBe('Organization');
     expect(org.legalName).toBe('AblePaine LLC');
-    expect(org.url).toBe('https://www.ablepaine.com/');
+    expect(org.url).toBe('https://www.ablepaine.com');
   });
 });
 

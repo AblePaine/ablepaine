@@ -14,7 +14,12 @@ import '../styles/base.css';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { buildOrganizationJsonLd } from '../data/jsonLd';
+import {
+  buildOrganizationJsonLd,
+  DEFAULT_OG_IMAGE_ALT,
+  DEFAULT_OG_IMAGE_URL,
+  SITE_ORIGIN,
+} from '../data/studioJsonLd';
 import type { LaneSkin } from '../data/types';
 
 interface Props {
@@ -23,6 +28,7 @@ interface Props {
   canonicalPath?: string;
   lane?: LaneSkin;
   ogImage?: string;
+  ogImageAlt?: string;
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -31,18 +37,17 @@ const {
   description = 'AblePaine builds buy-once, offline-first applications, indie games, and free browser tools. No accounts, no subscriptions, and we never collect or store your data.',
   canonicalPath,
   lane = 'core-meld',
-  ogImage = 'https://www.ablepaine.com/assets/mark-color-on-ink-512.png',
-  jsonLd = [],
+  ogImage = DEFAULT_OG_IMAGE_URL,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
+  jsonLd = [buildOrganizationJsonLd()],
 } = Astro.props;
 
-const siteBase = Astro.site ?? new URL('https://www.ablepaine.com');
+const siteBase = Astro.site ?? new URL(SITE_ORIGIN);
 const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, siteBase).toString();
 
 const umamiSrc = (import.meta.env.PUBLIC_UMAMI_SRC ?? '').trim();
 const umamiId = (import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '').trim();
 const enableUmami = Boolean(umamiSrc && umamiId);
-
-const orgJsonLd = buildOrganizationJsonLd();
 ---
 
 <!doctype html>
@@ -60,8 +65,10 @@ const orgJsonLd = buildOrganizationJsonLd();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AblePaineLLC" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
@@ -70,7 +77,6 @@ const orgJsonLd = buildOrganizationJsonLd();
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png" />
 
-    <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
     {jsonLd.map((entry) => <script type="application/ld+json" set:html={JSON.stringify(entry)} />)}
 
     {enableUmami && <script is:inline defer src={umamiSrc} data-website-id={umamiId} />}

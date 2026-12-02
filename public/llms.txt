@@ -1,43 +1,61 @@
 # AblePaine
 
-> `ablepaine.com` (`https://www.ablepaine.com/`) is the **AblePaine LLC studio portfolio hub** — an independent software and game studio building buy-once, offline-first applications, indie games, and free browser tools. Each launched product lives in its own house on its own dedicated site, linked from this studio hub once live. No accounts, no subscriptions, no telemetry — we never collect or store your data. Your files live on your machine, and we never touch them.
+> **AblePaine LLC** — Buy Once. Offline First. No Subscriptions.
+> We never collect or store your data. Your files live on your machine, and we never touch them.
 
-## Portfolio Topology
+## Studio Overview
 
-- `https://www.ablepaine.com/` hosts the AblePaine LLC studio manifesto, 3-lane catalog summaries, segmented launch newsletter, and studio-level support, terms, refund policy, and privacy pages.
-- Each launched application and game hosts its own dedicated product site, help guides, checkout, and release downloads (for example, `https://plotmycash.com` is the upcoming dedicated home for PlotMyCash).
+- **Studio:** AblePaine LLC (`https://www.ablepaine.com`)
+- **Focus:** Buy-once, offline-first applications, indie games, and free browser tools.
+- **Cross-Platform Framing:** Computers today, with mobile in the plan as each product is ready (no unshipped dates promised).
+- **Contact:** `contact@ablepaine.com`
+- **Social & Code:** `https://x.com/AblePaineLLC` (`@AblePaineLLC`) | `https://github.com/AblePaine`
 
-## Lane A — Applications (Coming Soon)
+## Hub-and-Spoke Site Topology
 
-- **PlotMyCash** (Launching First — PlotMy Ledger Family; upcoming dedicated site: `https://plotmycash.com`, pre-launch): Buy-once, offline cash-flow forecaster built on local SQLite with direct CSV, OFX, and QIF import and zero Plaid or bank-login middleman. Platforms: Linux and Windows shipping Day 1 (macOS in progress). Pricing: $49 standard / $39 founding, 30-day no-questions-asked refund. We never collect or store your data.
-- **HerdRow** (In Development — Herd & Land family; dedicated site coming soon): Offline cattle and livestock herd ledger for small-to-mid ranches covering chute processing, calving and breeding logs, grazing records, and CattleMax import. Pricing: to be announced. We never collect or store your data.
+- `https://www.ablepaine.com` is the **AblePaine LLC studio portfolio hub** connecting the studio's manifesto, product families, 3-lane catalog summaries, segmented launch newsletter, and studio-level support, terms, refund, and privacy policies.
+- **Each product lives in its own house:** Every launched application or game hosts its own dedicated domain with its own documentation, guides, screenshots, free tools, checkout, and release downloads.
+- Every application stands completely on its own — buy once, no bundle required, no account required.
 
-## Lane B — Indie Games (Coming Soon)
+## Portfolio — Applications (Pre-Launch)
 
-- **Breaker's Reach** (In Active Development; dedicated site coming soon): Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier. 100% offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers, no forced accounts.
-- **The Last Dynamo** (In Pre-Production; dedicated site coming soon): Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier. 100% offline-capable; no artwork or release date announced.
+- **PlotMyCash** (`Launching First` | **PlotMy Ledger Family** | Upcoming dedicated site: `https://plotmycash.com`, pre-launch)
+  - Buy-once, offline cash-flow forecaster built on a local SQLite ledger with direct CSV, OFX, and QIF bank statement import and zero Plaid or bank-login middleman.
+  - Platforms: Linux and Windows Day 1 (macOS in progress).
+  - Pricing: `$49` standard / `$39` Founding Launch Rate; 30-day no-questions-asked refund.
+  - Family note: Part of the PlotMy Ledger Family (shared local-file ledger foundations; bought standalone, zero lock-in).
+- **HerdRow** (`In Development` | **Herd & Land family** | Dedicated site coming soon)
+  - Offline cattle and livestock herd ledger for working ranches and small livestock operations covering chute processing, calving and breeding logs, grazing rotations, and CattleMax import with local file ownership.
+  - Family note: Plain family line for rural and livestock tools — not a suite upsell. Pricing: to be announced.
 
-## Lane C — Free Web Tools (Live Today, No Account)
+## Portfolio — Indie Games (Pre-Launch)
 
-- [DoughMatrix](https://doughmatrix.com) — Baking calculators for dough hydration, batch scaling, bake scheduling, and recipe costing.
-- [MicroRadicle](https://microradicle.com) — Small-farm planning calculators, greenhouse math, feed rations, and a 3,000-variety seed explorer.
-- [Saponis](https://saponis.app) — Formulation and costing calculators for soap and candle makers.
-- [Weekend Atlas](https://myweekendatlas.com) — Practical weekend trip, route, and stop-budget planner in the browser.
+- **Breaker's Reach** (`In Active Development` | Dedicated site coming soon)
+  - Sci-fi frontier co-op colony survival game set in the MARA / Reef frontier.
+  - Offline-capable with direct P2P and LAN multiplayer; zero microtransactions, zero live-service servers, no forced accounts.
+- **The Last Dynamo** (`In Pre-Production` | Dedicated site coming soon)
+  - Turn-based grid tactics set in a dusty, blue-collar Tesla-punk space-western frontier.
+  - Offline-capable; early pre-production with no artwork or release date announced.
+- **Optional Add-Ons Note:** Post-launch games may offer optional add-on packs — never bundled and never required to play the base game.
+
+## Free Web Tools (Live Today, No Account)
+
+- [DoughMatrix](https://doughmatrix.com) — Baking calculators for dough hydration, batch scaling, bake scheduling, and ingredient costing; includes structured JSON, MCP, and `llms.txt` agent-ready calculator interfaces.
+- [MicroRadicle](https://microradicle.com) — Small-farm planning calculators, greenhouse math, feed rations, and a searchable 3,000-variety seed explorer.
+- [Saponis](https://saponis.app) — Formulation, fragrance load, and per-bar/per-jar costing calculators for soap and candle makers.
+- [Weekend Atlas](https://myweekendatlas.com) — Practical weekend trip, route, drive-time, and stop-budget planner in the browser.
 
 ## Studio Policies & Commitments
 
-- **Buy Once & Fair Versioning:** One-time purchase with `v1.x` bug fixes and point updates free forever. Optional `v2.0+` upgrades never break, nag, or expire `v1.x`.
-- **30-Day No-Questions-Asked Refund Policy:** Full refund within 30 calendar days on direct purchases by emailing `contact@ablepaine.com` with receipt/order ID. Direct checkout, taxes, and receipts are handled by AblePaine's Merchant of Record.
-- **Records-Only Software Boundary:** AblePaine applications and calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
-- **Privacy & Offline-First:** Open local files (SQLite, CSV, JSON, PDF, HTML), zero product telemetry, zero forced accounts, self-hosted website fonts, and no third-party ad/tracker scripts.
+- **Fair Versioning (`v1.x` Free Forever):** One-time purchase includes all `v1.x` bug fixes and point updates forever. Optional future `v2.0+` releases never break, nag, or expire `v1.x`.
+- **30-Day No-Questions-Asked Refund Policy:** Email `contact@ablepaine.com` with your receipt or order ID within 30 calendar days of a direct purchase for a full refund. Direct checkout, taxes, and receipts are handled by AblePaine's Merchant of Record.
+- **Records-Only Software Boundary:** AblePaine applications and free calculators are local record-keeping and calculation tools only — they do not provide financial, accounting, tax, legal, medical, or veterinary advice and do not file taxes or regulatory reports.
+- **Privacy & Zero Telemetry:** Open local files (SQLite, CSV, JSON, PDF, HTML), zero product telemetry, zero forced accounts, self-hosted website fonts, and zero third-party ad or tracking scripts.
 
-## Studio Hub Pages & Contact
+## Studio Pages
 
 - Portfolio Home: https://www.ablepaine.com/
-- Manifesto: https://www.ablepaine.com/manifesto
+- Studio Manifesto: https://www.ablepaine.com/manifesto
 - Studio Support & Install Verification: https://www.ablepaine.com/support
 - Terms & Refund Policy: https://www.ablepaine.com/terms
 - Privacy Policy: https://www.ablepaine.com/privacy
-- Email: contact@ablepaine.com
-- X: https://x.com/AblePaineLLC
-- GitHub: https://github.com/AblePaine

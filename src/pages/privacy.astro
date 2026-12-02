@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { buildOrganizationJsonLd } from '../data/studioJsonLd';
+
+const privacyJsonLd = [buildOrganizationJsonLd()];
 ---
 
 <BaseLayout
   title="Privacy Policy — AblePaine"
-  description="AblePaine's privacy policy: zero telemetry in apps and games, no third-party ad or tracking scripts, self-hosted fonts, and cookie-free first-party analytics only."
+  description="AblePaine's privacy policy: zero telemetry in applications and games, no third-party ad or tracking scripts, self-hosted fonts, and cookie-free first-party analytics only."
   canonicalPath="/privacy"
   lane="core-meld"
+  jsonLd={privacyJsonLd}
 >
   <article class="section">
     <div class="container-narrow policy-doc">
